@@ -18,7 +18,7 @@ namespace EasioCore
             {
                 if (string.IsNullOrEmpty(ipd.PatientName) || string.IsNullOrEmpty(ipd.MobileNo) || string.IsNullOrEmpty(ipd.Address) || string.IsNullOrEmpty(ipd.DOA) || string.IsNullOrEmpty(ipd.UserName) || string.IsNullOrEmpty(ipd.UnitIDFK) || string.IsNullOrEmpty(ipd.Parentage) || string.IsNullOrEmpty(ipd.District) || string.IsNullOrEmpty(ipd.DoctorID) || string.IsNullOrEmpty(ipd.PatientType) || string.IsNullOrEmpty(ipd.IsEmergency) || string.IsNullOrEmpty(ipd.OBSBookNo) || string.IsNullOrEmpty(ipd.IsMLC) || string.IsNullOrEmpty(ipd.TAmount) || string.IsNullOrEmpty(ipd.Age) || string.IsNullOrEmpty(ipd.AgeUnit))
                 {
-                    rp.Message = "Some Params missing!";
+                    rp.Message = "Some Params missing !";
                     return rp;
                 }
 
