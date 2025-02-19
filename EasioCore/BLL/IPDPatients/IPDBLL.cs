@@ -1,0 +1,414 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using System.Data.SqlClient;
+using System.Data;
+namespace EasioCore
+{
+    public class IPDBLL
+    {
+
+        #region ADD NEW OBS IPD PATIENT
+        public static Response AddNewOBSIPDPatientPatient(IPDData ipd)
+        {
+            Response rp = new Response { IsSuccess = true, Status = 0, Message = "OPD Registration Failed!" };
+
+            try
+            {
+                if (string.IsNullOrEmpty(ipd.PatientName) || string.IsNullOrEmpty(ipd.MobileNo) || string.IsNullOrEmpty(ipd.Address) || string.IsNullOrEmpty(ipd.DOA) || string.IsNullOrEmpty(ipd.UserName) || string.IsNullOrEmpty(ipd.UnitIDFK) || string.IsNullOrEmpty(ipd.Parentage) || string.IsNullOrEmpty(ipd.District) || string.IsNullOrEmpty(ipd.DoctorID) || string.IsNullOrEmpty(ipd.PatientType) || string.IsNullOrEmpty(ipd.IsEmergency) || string.IsNullOrEmpty(ipd.OBSBookNo) || string.IsNullOrEmpty(ipd.IsMLC) || string.IsNullOrEmpty(ipd.TAmount) || string.IsNullOrEmpty(ipd.Age) || string.IsNullOrEmpty(ipd.AgeUnit))
+                {
+                    rp.Message = "Some Params missing!";
+                    return rp;
+                }
+
+
+                if (ipd.PatientType != "1") // 1 for OBS
+                {
+                    rp.Message = "Invalid Patient Type";
+                    return rp;
+                }
+
+                SqlParameter[] AdUPARA =
+                  {
+
+
+
+                            new SqlParameter ("@PatientName",ipd.PatientName),
+                            new SqlParameter ("@Parentage",ipd.Parentage),
+                            new SqlParameter ("@PatientType",ipd.PatientType),
+                            new SqlParameter ("@Age",ipd.Age),
+                            new SqlParameter ("@AgeUnit",ipd.AgeUnit),
+                            new SqlParameter ("@AadhaarNo",ipd.AadhaarNo),
+                            new SqlParameter ("@Gender",ipd.Gender),
+                            new SqlParameter ("@Address",ipd.Address),
+                            new SqlParameter ("@MobileNo",ipd.MobileNo),
+                            new SqlParameter ("@PhoneNo",ipd.PhoneNo),
+                            new SqlParameter ("@DOA",ipd.DOA),
+                            new SqlParameter ("@UserName",ipd.UserName),
+
+                            new SqlParameter ("@UnitIDFK",ipd.UnitIDFK),
+                            new SqlParameter ("@FYear",ipd.FYear),
+                            new SqlParameter ("@SystemYear",ipd.SystemYear),
+                            new SqlParameter ("@SystemMonth",ipd.SystemMonth),
+                            new SqlParameter ("@DoctorID",ipd.DoctorID),
+                            new SqlParameter ("@DOASystem",DateTime.Now),
+
+
+                            new SqlParameter ("@ABHANo",ipd.ABHANo),
+                            new SqlParameter ("@AdmissionTime",DateTime.Now), // Date & Time
+                            new SqlParameter ("@BookNoFK",ipd.OBSBookNo),
+                            new SqlParameter ("@District",ipd.District),
+                            new SqlParameter ("@StayType","1"), // Full Stay 
+                            new SqlParameter ("@IsDischarged","0"), // 
+                            new SqlParameter ("@MRDNo","0"), //  GENERATED & UPDATED BELLOW
+                            new SqlParameter ("@OPDIDFK",ipd.OPDIDFK), //  GENERATED & UPDATED BELLOW
+
+
+
+
+
+
+                  };
+                string qr = "select isnull(count(IPDID),0) as val from IPDPatients where PatientName=@PatientName and MobileNo=@MobileNo and Parentage=@Parentage and DOA=@DOA AND Address=@Address AND PatientType=@PatientType AND District=@District";
+
+                string qrInsert = "insert into IPDPatients(PatientName,Age,AgeUnit,Gender,Address,MobileNo,DOA,DOASystem,AdmissionTime,UserName,UnitIDFK,FYear,SystemYear,SystemMonth,DoctorID,Parentage,AadhaarNo,ABHANo,BookNoFK,District,StayType,PatientType,IsDischarged,MRDNo,OPDIDFK) values " +
+                    "(@PatientName,@Age,@AgeUnit,@Gender,@Address,@MobileNo,@DOA,@DOASystem,@AdmissionTime,@UserName,@UnitIDFK,@FYear,@SystemYear,@SystemMonth,@DoctorID,@Parentage,@AadhaarNo,@ABHANo,@BookNoFK,@District,@StayType,@PatientType,@IsDischarged,@MRDNo,@OPDIDFK);" +
+                    "SELECT isnull(max(IPDID),0) as IPDID FROM IPDPatients where  PatientName=@PatientName and MobileNo=@MobileNo and Parentage=@Parentage and DOA=@DOA AND UnitIDFK=@UnitIDFK and UserName=@UserName";
+
+                int dup = (int)SqlHelper.ExecuteScalar(SqlHelper.Connect, CommandType.Text, qr, AdUPARA);
+
+                if (dup == 0)
+                {
+                    DataSet ds = SqlHelper.ExecuteDataset(SqlHelper.Connect, CommandType.Text, qrInsert, AdUPARA);
+                    if (ds.Tables.Count > 0)
+                    {
+                        DataRow dr = ds.Tables[0].Rows[0];
+                        if (!string.IsNullOrEmpty(dr["IPDID"].ToString()))
+                        {
+                            string IPDID = dr["IPDID"].ToString();
+                            string MRDNo = "1";
+                           
+                            string UID = "1";
+
+                            #region Generate Token 
+                            //string sqlToken = "select isnull (MAX(TokenNo),0) as TokenNo from OPDPatients where UnitIDFK=@UnitID and RDate=@DateOfRegistration";
+                            //TokenNo = SqlHelper.ExecuteDataset(SqlHelper.Connect, CommandType.Text, sqlToken, AdUPARA).Tables[0].Rows[0][0].ToString();
+                            //if (string.IsNullOrWhiteSpace(sqlToken) || string.IsNullOrEmpty(sqlToken))
+                            //{
+                            //    rp.Message = "Token No. not created!";
+                            //    return rp;
+                            //}
+                            //int Tk = int.Parse(TokenNo);
+                            //TokenNo = (++Tk).ToString();
+                            #endregion
+
+                            #region Generate OPD  on per OPDType [Different Series for Gyne & OBS]
+                            string sqlMRDNo = "select isnull(max(MRDNo),0) as MRDNo from IPDPatients";
+                            MRDNo = SqlHelper.ExecuteDataset(SqlHelper.Connect, CommandType.Text, sqlMRDNo, AdUPARA).Tables[0].Rows[0][0].ToString();
+                            if (string.IsNullOrWhiteSpace(MRDNo) || string.IsNullOrEmpty(MRDNo))
+                            {
+                                rp.Message = "OPD No. not created!";
+                                return rp;
+                            }
+                            if (Int64.Parse(MRDNo) == 0)
+                            {
+                                // Assign First Time MRDNo
+                                MRDNo = (Int64.Parse(MRDNo) + 1).ToString();
+                            }
+                            else
+                            {
+                                // Increment By One
+                                MRDNo = (Int64.Parse(MRDNo) + 1).ToString();
+                            }
+
+
+                            #endregion
+
+                            #region Update MRDNo In the Cureent Registration
+
+                            var OPDID = Guid.NewGuid();
+
+                            SqlParameter[] OPDParams =
+                                                      {
+
+                                                                new SqlParameter ("@IPDID",IPDID), // Required for OPDPatient Table [PK]
+                                                                new SqlParameter ("@MRDNo",MRDNo), // PK of Patient Table
+                                                           
+                                                      };
+                            string MRDUpdate = "update IPDPatients set MRDNo=@MRDNo where IPDID=@IPDID";
+                            int x = SqlHelper.ExecuteNonQuery(SqlHelper.Connect, CommandType.Text, MRDUpdate, OPDParams);
+
+                            if (x > 0)
+                            {
+                                ipd.UID = UID;
+                                ipd.MRDNo = MRDNo;
+                                // ipd.TokenNo = TokenNo;
+                                ipd.UnitIDFK = DrUnitBLL.GetUnitNameAndDayOnUinitNo(ipd.UnitIDFK); // GET UINT NAME AND DAY NAME FOR TICKET
+                                ipd.DoctorID = DoctorBLL.GetDrNameOnDID(ipd.DoctorID); // GET Dr Title & Name
+
+                                rp.Message = "Patient Registration successfully";
+                                rp.Status = 1;
+                                rp.ResponseData = ipd;
+                            }
+                            else
+                            {
+                                rp.Message = "IPD Entry Failed!";
+                            }
+                            #endregion
+
+
+
+
+
+                        }
+
+                    }
+                    else
+                    {
+
+                        rp.Message = "Patient Registration Failed!";
+
+                    }
+
+                }
+                else
+                {
+                    rp.Message = "Duplicate Patient Entry Not Allowed!";
+                }
+
+                return rp;
+            }
+
+            catch (Exception er)
+            {
+                rp.IsSuccess = false;
+                rp.Status = -1;
+                rp.Message = "Technical Error";
+                rp.Error = er.ToString();
+
+                #region Error Logs
+                ErrorLog el = new ErrorLog();
+                el.Title = "IPD OBS Patient Entry";
+                el.PageName = "IPD Patient BLL";
+                el.Error = er.ToString();
+                string erLog = ErrorBLL.CreateErrorLog(el);
+                //if( erLog.Length>1) // IF Error in ErrorLogBLL
+                // rp.Error =  " ErrorLog: " + erLog;
+                #endregion
+
+                return rp;
+            }
+
+
+
+
+
+
+        }
+
+
+        #endregion
+
+        #region ADD NEW GYNAE IPD PATIENT
+        public static Response AddNewGynaeIPDPatientPatient(IPDData ipd)
+        {
+            Response rp = new Response { IsSuccess = true, Status = 0, Message = "OPD Registration Failed!" };
+
+            try
+            {
+                if (string.IsNullOrEmpty(ipd.PatientName) || string.IsNullOrEmpty(ipd.MobileNo) || string.IsNullOrEmpty(ipd.Address) || string.IsNullOrEmpty(ipd.DOA) || string.IsNullOrEmpty(ipd.UserName) || string.IsNullOrEmpty(ipd.UnitIDFK) || string.IsNullOrEmpty(ipd.Parentage) || string.IsNullOrEmpty(ipd.District) || string.IsNullOrEmpty(ipd.DoctorID) || string.IsNullOrEmpty(ipd.PatientType) || string.IsNullOrEmpty(ipd.IsEmergency) || string.IsNullOrEmpty(ipd.IsMLC) || string.IsNullOrEmpty(ipd.TAmount) || string.IsNullOrEmpty(ipd.Age) || string.IsNullOrEmpty(ipd.AgeUnit))
+                {
+                    rp.Message = "Some Params missing!";
+                    return rp;
+                }
+
+                if (ipd.PatientType != "2") // Two for Gynea
+                {
+                    rp.Message = "Invalid Patient Type";
+                    return rp;
+                }
+
+                SqlParameter[] AdUPARA =
+                  {
+
+
+
+                            new SqlParameter ("@PatientName",ipd.PatientName),
+                            new SqlParameter ("@Parentage",ipd.Parentage),
+                            new SqlParameter ("@PatientType",ipd.PatientType),
+                            new SqlParameter ("@Age",ipd.Age),
+                            new SqlParameter ("@AgeUnit",ipd.AgeUnit),
+                            new SqlParameter ("@AadhaarNo",ipd.AadhaarNo),
+                            new SqlParameter ("@Gender",ipd.Gender),
+                            new SqlParameter ("@Address",ipd.Address),
+                            new SqlParameter ("@MobileNo",ipd.MobileNo),
+                            new SqlParameter ("@PhoneNo",ipd.PhoneNo),
+                            new SqlParameter ("@DOA",ipd.DOA),
+                            new SqlParameter ("@UserName",ipd.UserName),
+
+                            new SqlParameter ("@UnitIDFK",ipd.UnitIDFK),
+                            new SqlParameter ("@FYear",ipd.FYear),
+                            new SqlParameter ("@SystemYear",ipd.SystemYear),
+                            new SqlParameter ("@SystemMonth",ipd.SystemMonth),
+                            new SqlParameter ("@DoctorID",ipd.DoctorID),
+                            new SqlParameter ("@DOASystem",DateTime.Now),
+
+
+                            new SqlParameter ("@ABHANo",ipd.ABHANo),
+                            new SqlParameter ("@AdmissionTime",DateTime.Now), // Date & Time
+                            new SqlParameter ("@BookNoFK","0"), // Not Required
+                            new SqlParameter ("@District",ipd.District),
+                            new SqlParameter ("@StayType","1"), // Full Stay 
+                            new SqlParameter ("@IsDischarged","0"), // 
+                            new SqlParameter ("@MRDNo","0"), //  GENERATED & UPDATED BELLOW
+                            new SqlParameter ("@OPDIDFK",ipd.OPDIDFK), //  GENERATED & UPDATED BELLOW
+
+
+
+
+
+
+                  };
+                string qr = "select isnull(count(IPDID),0) as val from IPDPatients where PatientName=@PatientName and MobileNo=@MobileNo and Parentage=@Parentage and DOA=@DOA AND Address=@Address AND PatientType=@PatientType AND District=@District";
+
+                string qrInsert = "insert into IPDPatients(PatientName,Age,AgeUnit,Gender,Address,MobileNo,DOA,DOASystem,AdmissionTime,UserName,UnitIDFK,FYear,SystemYear,SystemMonth,DoctorID,Parentage,AadhaarNo,ABHANo,BookNoFK,District,StayType,PatientType,IsDischarged,MRDNo,OPDIDFK) values " +
+                    "(@PatientName,@Age,@AgeUnit,@Gender,@Address,@MobileNo,@DOA,@DOASystem,@AdmissionTime,@UserName,@UnitIDFK,@FYear,@SystemYear,@SystemMonth,@DoctorID,@Parentage,@AadhaarNo,@ABHANo,@BookNoFK,@District,@StayType,@PatientType,@IsDischarged,@MRDNo,@OPDIDFK);" +
+                    "SELECT isnull(max(IPDID),0) as IPDID FROM IPDPatients where  PatientName=@PatientName and MobileNo=@MobileNo and Parentage=@Parentage and DOA=@DOA AND UnitIDFK=@UnitIDFK and UserName=@UserName";
+
+                int dup = (int)SqlHelper.ExecuteScalar(SqlHelper.Connect, CommandType.Text, qr, AdUPARA);
+
+                if (dup == 0)
+                {
+                    DataSet ds = SqlHelper.ExecuteDataset(SqlHelper.Connect, CommandType.Text, qrInsert, AdUPARA);
+                    if (ds.Tables.Count > 0)
+                    {
+                        DataRow dr = ds.Tables[0].Rows[0];
+                        if (!string.IsNullOrEmpty(dr["IPDID"].ToString()))
+                        {
+                            string IPDID = dr["IPDID"].ToString();
+                            string MRDNo = "1";
+
+                            string UID = "1";
+
+                            #region Generate Token 
+                            //string sqlToken = "select isnull (MAX(TokenNo),0) as TokenNo from OPDPatients where UnitIDFK=@UnitID and RDate=@DateOfRegistration";
+                            //TokenNo = SqlHelper.ExecuteDataset(SqlHelper.Connect, CommandType.Text, sqlToken, AdUPARA).Tables[0].Rows[0][0].ToString();
+                            //if (string.IsNullOrWhiteSpace(sqlToken) || string.IsNullOrEmpty(sqlToken))
+                            //{
+                            //    rp.Message = "Token No. not created!";
+                            //    return rp;
+                            //}
+                            //int Tk = int.Parse(TokenNo);
+                            //TokenNo = (++Tk).ToString();
+                            #endregion
+
+                            #region Generate OPD  on per OPDType [Different Series for Gyne & OBS]
+                            string sqlMRDNo = "select isnull(max(MRDNo),0) as MRDNo from IPDPatients";
+                            MRDNo = SqlHelper.ExecuteDataset(SqlHelper.Connect, CommandType.Text, sqlMRDNo, AdUPARA).Tables[0].Rows[0][0].ToString();
+                            if (string.IsNullOrWhiteSpace(MRDNo) || string.IsNullOrEmpty(MRDNo))
+                            {
+                                rp.Message = "OPD No. not created!";
+                                return rp;
+                            }
+                            if (Int64.Parse(MRDNo) == 0)
+                            {
+                                // Assign First Time MRDNo
+                                MRDNo = (Int64.Parse(MRDNo) + 1).ToString();
+                            }
+                            else
+                            {
+                                // Increment By One
+                                MRDNo = (Int64.Parse(MRDNo) + 1).ToString();
+                            }
+
+
+                            #endregion
+
+                            #region Update MRDNo In the Cureent Registration
+
+                            var OPDID = Guid.NewGuid();
+
+                            SqlParameter[] OPDParams =
+                                                      {
+
+                                                                new SqlParameter ("@IPDID",IPDID), // Required for OPDPatient Table [PK]
+                                                                new SqlParameter ("@MRDNo",MRDNo), // PK of Patient Table
+                                                           
+                                                      };
+                            string MRDUpdate = "update IPDPatients set MRDNo=@MRDNo where IPDID=@IPDID";
+                            int x = SqlHelper.ExecuteNonQuery(SqlHelper.Connect, CommandType.Text, MRDUpdate, OPDParams);
+
+                            if (x > 0)
+                            {
+                                ipd.UID = UID;
+                                ipd.MRDNo = MRDNo;
+                                // ipd.TokenNo = TokenNo;
+                                ipd.UnitIDFK = DrUnitBLL.GetUnitNameAndDayOnUinitNo(ipd.UnitIDFK); // GET UINT NAME AND DAY NAME FOR TICKET
+                                ipd.DoctorID = DoctorBLL.GetDrNameOnDID(ipd.DoctorID); // GET Dr Title & Name
+
+                                rp.Message = "Patient Registration successfully";
+                                rp.Status = 1;
+                                rp.ResponseData = ipd;
+                            }
+                            else
+                            {
+                                rp.Message = "IPD Entry Failed!";
+                            }
+                            #endregion
+
+
+
+
+
+                        }
+
+                    }
+                    else
+                    {
+
+                        rp.Message = "Patient Registration Failed!";
+
+                    }
+
+                }
+                else
+                {
+                    rp.Message = "Duplicate Patient Entry Not Allowed!";
+                }
+
+                return rp;
+            }
+
+            catch (Exception er)
+            {
+                rp.IsSuccess = false;
+                rp.Status = -1;
+                rp.Message = "Technical Error";
+                rp.Error = er.ToString();
+
+                #region Error Logs
+                ErrorLog el = new ErrorLog();
+                el.Title = "IPD OBS Patient Entry";
+                el.PageName = "IPD Patient BLL";
+                el.Error = er.ToString();
+                string erLog = ErrorBLL.CreateErrorLog(el);
+                //if( erLog.Length>1) // IF Error in ErrorLogBLL
+                // rp.Error =  " ErrorLog: " + erLog;
+                #endregion
+
+                return rp;
+            }
+
+
+
+
+
+
+        }
+        #endregion
+
+        #region Reports Related to IPD
+        #endregion
+    }
+}
