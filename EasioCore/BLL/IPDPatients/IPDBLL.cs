@@ -25,7 +25,7 @@ namespace EasioCore
 
                 if (ipd.PatientType != "1") // 1 for OBS
                 {
-                    rp.Message = "Invalid Patient Type";
+                    rp.Message = "Invalid Patient Type ";
                     return rp;
                 }
 
