@@ -167,7 +167,7 @@ namespace EasioCore
                     else
                     {
 
-                        rp.Message = "Patient Registration Failed!";
+                        rp.Message = "Patient Registration Failed! ";
 
                     }
 
