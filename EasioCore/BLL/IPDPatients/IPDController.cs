@@ -36,7 +36,12 @@ namespace EasioCore
                     case 2: // Gnae  New Patient Entry
                         return Ok(IPDBLL.AddNewGynaeIPDPatientPatient(value));
 
-                       
+                        // KEEP 3 to 5 Action Types Reserved for ShortStay Etc
+
+                    case 6: // Get IPD Patient List on UserName & Dates [with Time] for Registration User [Full Stay Gynae & OBS]
+                        return Ok(IPDBLL.UserWiseListOfIPDPatientsOnDateANDtimeRange(value));
+
+
 
 
                 }
