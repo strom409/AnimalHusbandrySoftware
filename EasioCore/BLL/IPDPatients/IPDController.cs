@@ -7,6 +7,7 @@ using System.Web.Http;
 
 namespace EasioCore
 {
+    [BasicAuthentication]
     public class IPDController : ApiController
     {
         // GET: api/IPD
@@ -16,9 +17,32 @@ namespace EasioCore
         }
 
         // GET: api/IPD/5
-        public string Get(int id)
+        public IHttpActionResult Get(string ID)
         {
-            return "value";
+            Response rp = new Response { IsSuccess = true, Status = 0, Message = "Invalid Type ID", ResponseData = null };
+            try
+            {
+                ;
+                string[] v = ID.Split('_');
+                string TypeId = v[0];
+                ID = v[1];
+                switch (TypeId)
+                {
+                    case "1": // Search IPD Patients on MRD No
+                        return Ok(IPDBLL.SearchPatientOnMRDNo(ID));
+
+                 
+                }
+
+                return Ok(rp);
+            }
+            catch (Exception er)
+            {
+                rp.IsSuccess = false;
+                rp.Status = -1;
+                rp.Message = "Error at Controller Get Method: " + er.ToString();
+                return Ok(rp);
+            }
         }
 
         // POST: api/IPD
@@ -41,7 +65,14 @@ namespace EasioCore
                     case 6: // Get IPD Patient List on UserName & Dates [with Time] for Registration User [Full Stay Gynae & OBS]
                         return Ok(IPDBLL.UserWiseListOfIPDPatientsOnDateANDtimeRange(value));
 
+                    case 7: // Discharge OBS Patient With Baby Details
+                        return Ok(IPDBLL.DISCHARGE_OBSIPDPatientPatient(value));
 
+                    case 8: // Discharge Gyne Patient 
+                        return Ok(IPDBLL.DISCHARGE_GyneIPDPatientPatient(value));
+
+                    case 9: // Get IPD Patient List on  Dates [with Time] for Registration User [Full Stay Gynae & OBS]
+                        return Ok(IPDBLL.DateAndTimeWiseListOfIPDPatients(value));
 
 
                 }

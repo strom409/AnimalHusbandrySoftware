@@ -1,4 +1,0 @@
-System.FormatException: Input string was not in a correct format.
-   at System.Number.StringToNumber(String str, NumberStyles options, NumberBuffer& number, NumberFormatInfo info, Boolean parseDecimal)
-   at System.Number.ParseInt32(String s, NumberStyles style, NumberFormatInfo info)
-   at EasioCore.DrUnitBLL.GetLiveUnitTimeAndDay() in F:\Projects\ProjectsOnGit\LDAPI\EasioCore\BLL\OPDPatient\DrUnitBLL.cs:line 110

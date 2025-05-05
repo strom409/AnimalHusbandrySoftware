@@ -12,7 +12,7 @@ namespace EasioCore
         #region ADD NEW OBS IPD PATIENT
         public static Response AddNewOBSIPDPatientPatient(IPDData ipd)
         {
-            Response rp = new Response { IsSuccess = true, Status = 0, Message = "OPD Registration Failed!" };
+            Response rp = new Response { IsSuccess = true, Status = 0, Message = "IPD Registration Failed!" };
 
             try
             {
@@ -44,7 +44,7 @@ namespace EasioCore
                             new SqlParameter ("@Address",ipd.Address),
                             new SqlParameter ("@MobileNo",ipd.MobileNo),
                             new SqlParameter ("@PhoneNo",ipd.PhoneNo),
-                            new SqlParameter ("@DOA",ipd.DOA),
+                            new SqlParameter ("@DOA",DateTime.Now.ToString("yyyy-MM-dd")),
                             new SqlParameter ("@UserName",ipd.UserName),
 
                             new SqlParameter ("@UnitIDFK",ipd.UnitIDFK),
@@ -104,18 +104,18 @@ namespace EasioCore
                             //TokenNo = (++Tk).ToString();
                             #endregion
 
-                            #region Generate OPD  on per OPDType [Different Series for Gyne & OBS]
+                            #region Generate MRD   [Different Series for Gyne & OBS]
                             string sqlMRDNo = "select isnull(max(MRDNo),0) as MRDNo from IPDPatients";
                             MRDNo = SqlHelper.ExecuteDataset(SqlHelper.Connect, CommandType.Text, sqlMRDNo, AdUPARA).Tables[0].Rows[0][0].ToString();
                             if (string.IsNullOrWhiteSpace(MRDNo) || string.IsNullOrEmpty(MRDNo))
                             {
-                                rp.Message = "OPD No. not created!";
+                                rp.Message = "MRD No. not created!";
                                 return rp;
                             }
                             if (Int64.Parse(MRDNo) == 0)
                             {
                                 // Assign First Time MRDNo
-                                MRDNo = (Int64.Parse(MRDNo) + 1).ToString();
+                                MRDNo = "100001";
                             }
                             else
                             {
@@ -214,7 +214,7 @@ namespace EasioCore
         #region ADD NEW GYNAE IPD PATIENT
         public static Response AddNewGynaeIPDPatientPatient(IPDData ipd)
         {
-            Response rp = new Response { IsSuccess = true, Status = 0, Message = "OPD Registration Failed!" };
+            Response rp = new Response { IsSuccess = true, Status = 0, Message = "IPD Registration Failed!" };
 
             try
             {
@@ -305,7 +305,7 @@ namespace EasioCore
                             //TokenNo = (++Tk).ToString();
                             #endregion
 
-                            #region Generate OPD  on per OPDType [Different Series for Gyne & OBS]
+                            #region Generate MRD No
                             string sqlMRDNo = "select isnull(max(MRDNo),0) as MRDNo from IPDPatients";
                             MRDNo = SqlHelper.ExecuteDataset(SqlHelper.Connect, CommandType.Text, sqlMRDNo, AdUPARA).Tables[0].Rows[0][0].ToString();
                             if (string.IsNullOrWhiteSpace(MRDNo) || string.IsNullOrEmpty(MRDNo))
@@ -386,12 +386,12 @@ namespace EasioCore
             {
                 rp.IsSuccess = false;
                 rp.Status = -1;
-                rp.Message = "Technical Error";
+                rp.Message = "API Technical Error";
                 rp.Error = er.ToString();
 
                 #region Error Logs
                 ErrorLog el = new ErrorLog();
-                el.Title = "IPD OBS Patient Entry";
+                el.Title = "IPD Ganea Patient Entry";
                 el.PageName = "IPD Patient BLL";
                 el.Error = er.ToString();
                 string erLog = ErrorBLL.CreateErrorLog(el);
@@ -437,7 +437,7 @@ namespace EasioCore
                                             new SqlParameter("@dTo", UserName_Dates.DOASystem)
 
                                        };
-                string qr = "select IPDID, PatientName, Age, AgeUnit, Gender, Address, Parentage, MobileNo, DOA, DOASystem, AdmissionTime, DOD, DODSystem, DODTime, UnitIDFK, PatientType, IsDischarged, DischargeRemarks, DischargedBy, CauseOfDeath, DischargedType, DateOfDeath, TimeOdDeath, DeliveryDate, DeliveryTime, IsMLC, StayType, BookNoFK, BabyGender, UserName, AadhaarNo, ABHANo, MRDNo, OPDIDFK, District, FYear, SystemYear, SystemMonth, DoctorID,TAmount from IPDPATIENTS where DODSystem between @dFrom and @dTo and PatientType in (1,2)   order by DOASystem";
+                string qr = "select IPDID, PatientName, Age, AgeUnit, Gender, Address, Parentage, MobileNo, DOA, DOASystem, AdmissionTime, DOD, DODSystem, DODTime, UnitIDFK, PatientType, IsDischarged, DischargeRemarks, DischargedBy, CauseOfDeath, DischargedType, DateOfDeath, TimeOfDeath, DeliveryDate, DeliveryTime, IsMLC, StayType, BookNoFK, BabyGender, UserName, AadhaarNo, ABHANo, MRDNo, OPDIDFK, District, FYear, SystemYear, SystemMonth, DoctorID,TAmount,MLCRemarks,IsEmergency from IPDPATIENTS where DOASystem between @dFrom and @dTo and PatientType in (1,2)   order by DOASystem";
 
 
                 DataSet ds = SqlHelper.ExecuteDataset(SqlHelper.Connect, CommandType.Text, qr, param);
@@ -470,7 +470,7 @@ namespace EasioCore
                         Us.PatientType = dr["PatientType"].ToString(); // OBS Or Gynae
                         Us.StayType = dr["StayType"].ToString(); // Full Stay,Short Stay
                         Us.DoctorID = dr["DoctorID"].ToString();
-                        Us.OBSBookNo = dr["OBSBookNo"].ToString();
+                        Us.OBSBookNo = dr["BookNoFK"].ToString();
                         Us.TAmount = dr["TAmount"].ToString();
 
 
@@ -510,8 +510,8 @@ namespace EasioCore
 
                 #region Error Logs
                 ErrorLog el = new ErrorLog();
-                el.Title = "Get OPD Patient List On OBS BookNo";
-                el.PageName = "OPD Patient BLL";
+                el.Title = "IPD Patient List On Date & UserName";
+                el.PageName = "IPD Patient BLL";
                 el.Error = er.ToString();
                 string erLog = ErrorBLL.CreateErrorLog(el);
                 //if( erLog.Length>1) // IF Error in ErrorLogBLL
@@ -519,6 +519,466 @@ namespace EasioCore
                 #endregion
                 return rp;
             }
+
+
+        }
+        public static Response DateAndTimeWiseListOfIPDPatients(IPDData UserName_Dates)
+        {
+            Response rp = new Response { IsSuccess = true, Status = 0, Message = "No Records Found!" };
+
+
+            try
+            {
+                // SAMPLE OF DATE WITH TIME
+                //declare @dFrom datetime = '2024-11-01 08:00'
+                //  declare @dTo datetime = '2024-11-02 11:59'
+
+                if ( string.IsNullOrEmpty(UserName_Dates.DOA) || string.IsNullOrEmpty(UserName_Dates.DOASystem))
+                {
+                    rp.Message = "Some Params Missing Check:  DOA & DOASystem";
+                    return rp;
+                }
+
+
+                List<IPDData> UList = new List<IPDData>();
+                SqlParameter[] param = {
+                                            
+                                            new SqlParameter("@dFrom", UserName_Dates.DOA),
+                                            new SqlParameter("@dTo", UserName_Dates.DOASystem)
+
+                                       };
+                // Both Gynea & BBS
+                string qr = "select IPDID, PatientName, Age, AgeUnit, Gender, Address, Parentage, MobileNo, DOA, DOASystem, AdmissionTime, DOD, DODSystem, DODTime, UnitIDFK, PatientType, IsDischarged, DischargeRemarks, DischargedBy, CauseOfDeath, DischargedType, DateOfDeath, TimeOfDeath, DeliveryDate, DeliveryTime, IsMLC, StayType, BookNoFK, BabyGender, UserName, AadhaarNo, ABHANo, MRDNo, OPDIDFK, District, FYear, SystemYear, SystemMonth, DoctorID,TAmount,MLCRemarks,IsEmergency from IPDPATIENTS where DOASystem between @dFrom and @dTo and PatientType in (1,2)   order by DOASystem";
+
+
+                DataSet ds = SqlHelper.ExecuteDataset(SqlHelper.Connect, CommandType.Text, qr, param);
+
+                if (ds.Tables[0].Rows.Count > 0)
+                {
+                    foreach (DataRow dr in ds.Tables[0].Rows)
+                    {
+                        IPDData Us = new IPDData();
+                        Us.IPDID = dr["IPDID"].ToString();
+                        Us.MRDNo = dr["MRDNo"].ToString();
+
+                        Us.PatientName = dr["PatientName"].ToString();
+                        Us.Age = dr["Age"].ToString();
+                        Us.AgeUnit = dr["AgeUnit"].ToString();
+                        Us.Gender = dr["Gender"].ToString();
+                        Us.Address = dr["Address"].ToString();
+                        // Us.UserPhoto= dr["UserFullName"].ToString();
+                        Us.MobileNo = dr["MobileNo"].ToString();
+
+                        Us.UnitIDFK = dr["UnitIDFK"].ToString();
+                        Us.Parentage = dr["Parentage"].ToString();
+                        Us.District = dr["District"].ToString();
+                        Us.AdmissionTime = dr["AdmissionTime"].ToString();
+                        Us.OPDIDFK = dr["OPDIDFK"].ToString();
+
+                        Us.IsMLC = dr["IsMLC"].ToString();
+                        Us.MLCRemarks = dr["MLCRemarks"].ToString();
+                        Us.IsEmergency = dr["IsEmergency"].ToString();
+                        Us.PatientType = dr["PatientType"].ToString(); // OBS Or Gynae
+                        Us.StayType = dr["StayType"].ToString(); // Full Stay,Short Stay
+                        Us.DoctorID = dr["DoctorID"].ToString();
+                        Us.OBSBookNo = dr["BookNoFK"].ToString();
+                        Us.TAmount = dr["TAmount"].ToString();
+
+
+                        #region Dates
+                        if (!string.IsNullOrEmpty(dr["DOA"].ToString()))
+                            Us.DOA = Convert.ToDateTime(dr["DOA"].ToString()).ToString("dd-MM-yyyy");
+
+                        if (!string.IsNullOrEmpty(dr["DOASystem"].ToString()))
+                            Us.DOASystem = Convert.ToDateTime(dr["DOASystem"].ToString()).ToString("dd-MM-yyyy");
+
+                        #endregion 
+                        //  Get MasterPageIDs &PageIDs of the User Assigned
+
+                        UList.Add(Us);
+                    }
+
+
+                }
+                //else
+                //{
+                //    Us.UserID = 0;
+                //}
+
+                if (UList.Count > 0)
+                {
+                    rp.Status = 1;
+                    rp.Message = "ok";
+                    rp.ResponseData = UList;
+                }
+                return rp;
+            }
+            catch (Exception er)
+            {
+                rp.IsSuccess = false;
+                rp.Status = -1;
+                rp.Message = "Error: " + er.ToString();
+
+                #region Error Logs
+                ErrorLog el = new ErrorLog();
+                el.Title = "IPD Patient List On Date & UserName";
+                el.PageName = "IPD Patient BLL";
+                el.Error = er.ToString();
+                string erLog = ErrorBLL.CreateErrorLog(el);
+                //if( erLog.Length>1) // IF Error in ErrorLogBLL
+                // rp.Error =  " ErrorLog: " + erLog;
+                #endregion
+                return rp;
+            }
+
+
+        }
+        public static Response SearchPatientOnMRDNo(string MRDNo)
+        {
+            Response rp = new Response { IsSuccess = true, Status = 0, Message = "No Records Found!" };
+
+
+            try
+            {
+                // SAMPLE OF DATE WITH TIME
+                //declare @dFrom datetime = '2024-11-01 08:00'
+                //  declare @dTo datetime = '2024-11-02 11:59'
+
+                if (string.IsNullOrEmpty(MRDNo) || MRDNo.Length>99999999 || MRDNo.Length<1)
+                {
+                    rp.Message = "Invalid MRD No. !";
+                    return rp;
+                }
+
+
+                List<IPDData> UList = new List<IPDData>();
+                IPDData Us = new IPDData();
+                SqlParameter[] param = {
+                                            new SqlParameter("@MRDNo", MRDNo)
+                                            
+
+                                       };
+                string qr = "select IPDID, PatientName, Age, AgeUnit, Gender, Address, Parentage, MobileNo, DOA, DOASystem, AdmissionTime, DOD, DODSystem, DODTime, UnitIDFK, PatientType, IsDischarged, DischargeRemarks, DischargedBy, CauseOfDeath, DischargedType, DateOfDeath, TimeOfDeath, DeliveryDate, DeliveryTime,DeliveryType, IsMLC, StayType, BookNoFK, BabyGender, UserName, AadhaarNo, ABHANo, MRDNo, OPDIDFK, District, FYear, SystemYear, SystemMonth, DoctorID,TAmount,MLCRemarks,IsEmergency from IPDPATIENTS where MRDNo=@MRDNo ";
+
+
+                DataSet ds = SqlHelper.ExecuteDataset(SqlHelper.Connect, CommandType.Text, qr, param);
+
+                if (ds.Tables[0].Rows.Count > 0)
+                {
+                    DataRow dr = ds.Tables[0].Rows[0];
+                    
+                        
+                        Us.IPDID = dr["IPDID"].ToString();
+                        Us.MRDNo = dr["MRDNo"].ToString();
+
+                        Us.PatientName = dr["PatientName"].ToString();
+                        Us.Age = dr["Age"].ToString();
+                        Us.AgeUnit = dr["AgeUnit"].ToString();
+                        Us.Gender = dr["Gender"].ToString();
+                        Us.Address = dr["Address"].ToString();
+                        // Us.UserPhoto= dr["UserFullName"].ToString();
+                        Us.MobileNo = dr["MobileNo"].ToString();
+
+                        Us.UnitIDFK = dr["UnitIDFK"].ToString();
+                        Us.Parentage = dr["Parentage"].ToString();
+                        Us.District = dr["District"].ToString();
+                        Us.AdmissionTime = dr["AdmissionTime"].ToString();
+                        Us.OPDIDFK = dr["OPDIDFK"].ToString();
+
+                        Us.IsMLC = dr["IsMLC"].ToString();
+                        Us.MLCRemarks = dr["MLCRemarks"].ToString();
+                        Us.IsEmergency = dr["IsEmergency"].ToString();
+                        Us.DeliveryTime = dr["DeliveryTime"].ToString();
+                        Us.DeliveryType = dr["DeliveryType"].ToString();
+
+                        Us.DODTime = dr["DODTime"].ToString();
+
+                    if (dr["PatientType"].ToString() == "1")
+                    {
+                        Us.PatientType = "OBS/ANC"; // OBS 
+                    }
+                    else
+                    { Us.PatientType = "Gynae"; }
+
+                    if (dr["IsDischarged"].ToString() == "1")
+                    {
+                        Us.IsDischarged = "Yes"; 
+                    }
+                    else
+                    { Us.IsDischarged = "No"; }
+
+                    Us.StayType = dr["StayType"].ToString(); // Full Stay,Short Stay
+                        Us.DoctorID = dr["DoctorID"].ToString();
+                        Us.OBSBookNo = dr["BookNoFK"].ToString();
+                        Us.TAmount = dr["TAmount"].ToString();
+
+
+                        #region Dates
+                        if (!string.IsNullOrEmpty(dr["DOA"].ToString()))
+                            Us.DOA = Convert.ToDateTime(dr["DOA"].ToString()).ToString("dd-MM-yyyy");
+
+                    if (!string.IsNullOrEmpty(dr["DOD"].ToString()))
+                        Us.DOD = Convert.ToDateTime(dr["DOD"].ToString()).ToString("dd-MM-yyyy");
+
+                    if (!string.IsNullOrEmpty(dr["DOD"].ToString()))
+                        Us.DOD = Convert.ToDateTime(dr["DOD"].ToString()).ToString("dd-MM-yyyy");
+
+                    if (!string.IsNullOrEmpty(dr["DOASystem"].ToString()))
+                            Us.DOASystem = Convert.ToDateTime(dr["DOASystem"].ToString()).ToString("dd-MM-yyyy");
+
+                    if (!string.IsNullOrEmpty(dr["DeliveryDate"].ToString()))
+                        Us.DeliveryDate = Convert.ToDateTime(dr["DeliveryDate"].ToString()).ToString("dd-MM-yyyy");
+
+                    #endregion
+                    //  Get MasterPageIDs &PageIDs of the User Assigned
+
+
+
+
+                }
+                //else
+                //{
+                //    Us.UserID = 0;
+                //}
+
+                if (!string.IsNullOrEmpty(Us.IPDID))
+                {
+                    rp.Status = 1;
+                    rp.Message = "ok";
+                    rp.ResponseData = Us;
+                }
+                else
+                {
+                    rp.Message = "No Data Found! Please check the MRD No.";
+                    
+                }
+                return rp;
+            }
+            catch (Exception er)
+            {
+                rp.IsSuccess = false;
+                rp.Status = -1;
+                rp.Message = "Error: " + er.ToString();
+
+                #region Error Logs
+                ErrorLog el = new ErrorLog();
+                el.Title = "Search By MRD No";
+                el.PageName = "IPD Patient BLL";
+                el.Error = er.ToString();
+                string erLog = ErrorBLL.CreateErrorLog(el);
+                //if( erLog.Length>1) // IF Error in ErrorLogBLL
+                // rp.Error =  " ErrorLog: " + erLog;
+                #endregion
+                return rp;
+            }
+
+
+        }
+        #endregion
+
+        #region DISCHARGE OBS(ANC)/Gaynea PATIENT
+        public static Response DISCHARGE_OBSIPDPatientPatient(IPDData ipd)
+        {
+            Response rp = new Response { IsSuccess = true, Status = 0, Message = "Action Failed!" };
+
+            try
+            {
+                if (string.IsNullOrEmpty(ipd.MRDNo) || string.IsNullOrEmpty(ipd.IPDID) || string.IsNullOrEmpty(ipd.DischargedBy) || string.IsNullOrEmpty(ipd.DischargeRemarks) || string.IsNullOrEmpty(ipd.DischargedType) || string.IsNullOrEmpty(ipd.BabyGender) || string.IsNullOrEmpty(ipd.DeliveryDate) || string.IsNullOrEmpty(ipd.DeliveryTime) || string.IsNullOrEmpty(ipd.DOD))
+                {
+                    rp.Message = "Some Params missing !";
+                    return rp;
+                }
+
+
+
+                SqlParameter[] AdUPARA =
+                  {
+
+
+
+                            new SqlParameter ("@IPDID",ipd.IPDID),
+                            new SqlParameter ("@MRDNo",ipd.MRDNo),
+                            new SqlParameter ("@DischargedBy",ipd.DischargedBy),
+                            new SqlParameter ("@DischargeRemarks",ipd.DischargeRemarks),
+                            
+                            new SqlParameter ("@BabyGender",ipd.BabyGender),
+                            new SqlParameter ("@DeliveryDate",ipd.DeliveryDate),
+                            new SqlParameter ("@DeliveryTime",ipd.DeliveryTime),
+                            new SqlParameter ("@DeliveryType",ipd.DeliveryType),
+
+                            new SqlParameter ("@IsDischarged","1"),
+                            new SqlParameter ("@DischargedType",ipd.DischargedType),
+                            new SqlParameter ("@DOD",ipd.DOD),
+                            new SqlParameter ("@DODSystem",DateTime.Now),// Date & Time
+                            
+                       
+                            // Incase death
+                            new SqlParameter ("@IsDeath",ipd.IsDeath),
+                            new SqlParameter ("@CauseOfDeath",ipd.CauseOfDeath),
+                            new SqlParameter ("@DateOfDeath",ipd.DateOfDeath), 
+                            new SqlParameter ("@TimeOfDeath",ipd.TimeOfDeath),
+                          
+                          
+
+
+
+
+
+
+                  };
+                 string qrupdate = "update IPDPatients set DischargedBy=@DischargedBy ,DischargeRemarks=@DischargeRemarks,BabyGender=@BabyGender,DeliveryDate=@DeliveryDate,DeliveryTime=@DeliveryTime,IsDischarged=@IsDischarged,DischargedType=@DischargedType,DOD=@DOD,DODSystem=@DODSystem where IPDID=@IPDID and MRDNo=@MRDNo" ;
+
+                if(ipd.IsDeath=="1")
+                {
+                    qrupdate = "update IPDPatients set DischargedBy=@DischargedBy ,DischargeRemarks=@DischargeRemarks,BabyGender=@BabyGender,DeliveryDate=@DeliveryDate,DeliveryTime=@DeliveryTime,IsDischarged=@IsDischarged,DischargedType=@DischargedType,DeliveryType=@DeliveryType,DOD=@DOD,DODSystem=@DODSystem,IsDeath=@IsDeath,CauseOfDeath=@CauseOfDeath,DateOfDeath=@DateOfDeath ,TimeOfDeath=@TimeOfDeath where IPDID=@IPDID and MRDNo=@MRDNo";
+                }
+              
+
+                
+                    int ds = SqlHelper.ExecuteNonQuery(SqlHelper.Connect, CommandType.Text, qrupdate, AdUPARA);
+                    if (ds > 0)
+                    {
+                    rp.Message = "Patient Discharged Successfully";
+                    rp.Status = 1;
+
+                    }
+                    else
+                    {
+
+                    rp.Message = "Patient Aleary Discharged! Or Invalid Data";
+                    
+
+                }
+
+                
+
+                return rp;
+            }
+
+            catch (Exception er)
+            {
+                rp.IsSuccess = false;
+                rp.Status = -1;
+                rp.Message = "API Technical Error";
+                rp.Error = er.ToString();
+
+                #region Error Logs
+                ErrorLog el = new ErrorLog();
+                el.Title = "IPD OBS Discharge";
+                el.PageName = "IPD Patient BLL";
+                el.Error = er.ToString();
+                string erLog = ErrorBLL.CreateErrorLog(el);
+                //if( erLog.Length>1) // IF Error in ErrorLogBLL
+                // rp.Error =  " ErrorLog: " + erLog;
+                #endregion
+
+                return rp;
+            }
+
+
+
+
+
+
+        }
+        public static Response DISCHARGE_GyneIPDPatientPatient(IPDData ipd)
+        {
+            Response rp = new Response { IsSuccess = true, Status = 0, Message = "Action Failed!" };
+
+            try
+            {
+                if (string.IsNullOrEmpty(ipd.MRDNo) || string.IsNullOrEmpty(ipd.IPDID) || string.IsNullOrEmpty(ipd.DischargedBy) || string.IsNullOrEmpty(ipd.DischargeRemarks) || string.IsNullOrEmpty(ipd.DischargedType)  || string.IsNullOrEmpty(ipd.DOD))
+                {
+                    rp.Message = "Some Params missing !";
+                    return rp;
+                }
+
+
+
+                SqlParameter[] AdUPARA =
+                  {
+
+
+
+                            new SqlParameter ("@IPDID",ipd.IPDID),
+                            new SqlParameter ("@MRDNo",ipd.MRDNo),
+                            new SqlParameter ("@DischargedBy",ipd.DischargedBy),
+                            new SqlParameter ("@DischargeRemarks",ipd.DischargeRemarks),
+
+                          
+
+                            new SqlParameter ("@IsDischarged","1"),
+                            new SqlParameter ("@DischargedType",ipd.DischargedType),
+                            new SqlParameter ("@DOD",ipd.DOD),
+                            new SqlParameter ("@DODSystem",DateTime.Now),// Date & Time
+                            
+                       
+                            // Incase death
+                            new SqlParameter ("@IsDeath",ipd.IsDeath),
+                            new SqlParameter ("@CauseOfDeath",ipd.CauseOfDeath),
+                            new SqlParameter ("@DateOfDeath",ipd.DateOfDeath),
+                            new SqlParameter ("@TimeOfDeath",ipd.TimeOfDeath),
+
+
+
+
+
+
+
+
+                  };
+                string qrupdate = "update IPDPatients set DischargedBy=@DischargedBy ,DischargeRemarks=@DischargeRemarks,IsDischarged=@IsDischarged,DischargedType=@DischargedType,DOD=@DOD,DODSystem=@DODSystem where IPDID=@IPDID and MRDNo=@MRDNo";
+
+                if (ipd.IsDeath == "1")
+                {
+                    qrupdate = "update IPDPatients set DischargedBy=@DischargedBy ,DischargeRemarks=@DischargeRemarks,IsDischarged=@IsDischarged,DischargedType=@DischargedType,DOD=@DOD,DODSystem=@DODSystem,IsDeath=@IsDeath,CauseOfDeath=@CauseOfDeath,DateOfDeath=@DateOfDeath ,TimeOfDeath=@TimeOfDeath where IPDID=@IPDID and MRDNo=@MRDNo";
+                }
+
+
+
+                int ds = SqlHelper.ExecuteNonQuery(SqlHelper.Connect, CommandType.Text, qrupdate, AdUPARA);
+                if (ds > 0)
+                {
+                    rp.Message = "Patient Discharged Successfully";
+                    rp.Status = 1;
+
+                }
+                else
+                {
+
+                    rp.Message = "Patient Aleary Discharged! Or Invalid Data";
+
+
+                }
+
+
+
+                return rp;
+            }
+
+            catch (Exception er)
+            {
+                rp.IsSuccess = false;
+                rp.Status = -1;
+                rp.Message = "API Technical Error";
+                rp.Error = er.ToString();
+
+                #region Error Logs
+                ErrorLog el = new ErrorLog();
+                el.Title = "IPD Gyne Discharge";
+                el.PageName = "IPD Patient BLL";
+                el.Error = er.ToString();
+                string erLog = ErrorBLL.CreateErrorLog(el);
+                //if( erLog.Length>1) // IF Error in ErrorLogBLL
+                // rp.Error =  " ErrorLog: " + erLog;
+                #endregion
+
+                return rp;
+            }
+
+
+
+
 
 
         }

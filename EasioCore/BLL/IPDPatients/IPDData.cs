@@ -47,6 +47,7 @@ namespace EasioCore
         public string District { get; set; }
         public string TSNo { get; set; } = "0";
         public string TAmount { get; set; } = "0";
+        public string IsDeath { get; set; } = "0";
 
         #region DOA/Discharge Properties
         
@@ -62,9 +63,11 @@ namespace EasioCore
         public string CauseOfDeath { get; set; } = "0";
         public string DischargedType { get; set; } = "0";
         public string DateOfDeath { get; set; } = "0";
-        public string TimeOdDeath { get; set; } = "0";
+        public string TimeOfDeath { get; set; } = "0";
         public string DeliveryDate { get; set; } = "0";
         public string DeliveryTime { get; set; } = "0";
+        public string DeliveryType { get; set; } = "NA";
+        public string BabyGender { get; set; } 
         #endregion
     }
 }

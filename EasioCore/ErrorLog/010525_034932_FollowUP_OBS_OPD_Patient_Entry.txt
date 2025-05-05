@@ -1,0 +1,14 @@
+System.Data.SqlClient.SqlException (0x80131904): Conversion failed when converting date and/or time from character string.
+   at System.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at System.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at System.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at System.Data.SqlClient.SqlDataReader.TryHasMoreRows(Boolean& moreRows)
+   at System.Data.SqlClient.SqlDataReader.TryReadInternal(Boolean setTimeout, Boolean& more)
+   at System.Data.SqlClient.SqlDataReader.Read()
+   at System.Data.SqlClient.SqlCommand.CompleteExecuteScalar(SqlDataReader ds, Boolean returnSqlValue)
+   at System.Data.SqlClient.SqlCommand.ExecuteScalar()
+   at EasioCore.SqlHelper.ExecuteScalar(SqlConnection connection, CommandType commandType, String commandText, SqlParameter[] commandParameters) in E:\Projects\ProjectsOnGit\LDAPI\EasioCore\DAL\SQLHelper.cs:line 1215
+   at EasioCore.SqlHelper.ExecuteScalar(String connectionString, CommandType commandType, String commandText, SqlParameter[] commandParameters) in E:\Projects\ProjectsOnGit\LDAPI\EasioCore\DAL\SQLHelper.cs:line 1131
+   at EasioCore.OPDPatientBLL.AddFollowUPOBSOPDPatient(OPDData opd) in E:\Projects\ProjectsOnGit\LDAPI\EasioCore\BLL\OPDPatient\OPDPatientBLL.cs:line 495
+ClientConnectionId:f1b33b61-a463-4e44-9260-9afbbf77f1ad
+Error Number:241,State:1,Class:16

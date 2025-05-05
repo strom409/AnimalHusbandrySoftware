@@ -69,8 +69,8 @@ namespace EasioCore
                 DrUnits drUnit = new DrUnits() { UnitNo = 1, UnitName = "Unit 1st", DayName="NA"};
 
                 // You can have a constant time slot or fetch it from DB if you prefer
-                TimeSpan startTime = new TimeSpan(9, 0, 0);  // 9:00 AM today
-                TimeSpan endTime = new TimeSpan(8, 59, 0);   // 8:59 AM next day
+                TimeSpan startTime = new TimeSpan(8, 00, 0);  // 8:00 AM today
+                TimeSpan endTime = new TimeSpan(7, 59, 0);   // 8:59 AM next day
 
                 TimeSpan MidNightendTime = new TimeSpan(00, 00,00);   // Mid Night 12:00 AM
 

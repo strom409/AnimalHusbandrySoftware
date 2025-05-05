@@ -60,12 +60,12 @@ namespace EasioCore
 
 
                   };
-                string qr = "select count(PatientID) as val from Patients where PatientName=@PatientName and MobileNo=@MobileNo and Parentage=@Parentage and DateOfRegistration=@DateOfRegistration AND UnitID=@UnitID"; 
+                string qrdup = "select count(PatientID) as val from Patients where PatientName=@PatientName and MobileNo=@MobileNo and Parentage=@Parentage and DateOfRegistration=@DateOfRegistration AND UnitID=@UnitID"; 
 
                 string qrInsert = "insert into Patients(PatientName,Age,Gender,Address,MobileNo,PhoneNo,DateOfRegistration,UserName,PatientCategory,UnitID,FYear,SystemYear,SystemMonth,AgeUnit,DoctorID,RegTime,Parentage,AadhaarNo,ABHANo,SystemTime,OBSBookNo,District) values (@PatientName,@Age,@Gender,@Address,@MobileNo,@PhoneNo,@DateOfRegistration,@UserName,@PatientCategory,@UnitID,@FYear,@SystemYear,@SystemMonth,@AgeUnit,@DoctorID,@RegTime,@Parentage,@AadhaarNo,@ABHANo,@SystemTime,@OBSBookNo,@District);" +
                     "SELECT isnull(max(PatientID),0) as PatientID FROM Patients where  PatientName=@PatientName and MobileNo=@MobileNo and Parentage=@Parentage and DateOfRegistration=@DateOfRegistration AND UnitID=@UnitID and UserName=@UserName";
 
-                int dup = (int)SqlHelper.ExecuteScalar(SqlHelper.Connect, CommandType.Text, qr, AdUPARA);
+                int dup = (int)SqlHelper.ExecuteScalar(SqlHelper.Connect, CommandType.Text, qrdup, AdUPARA);
 
                 if (dup == 0)
                 {
@@ -228,13 +228,13 @@ namespace EasioCore
 
             try
             {
-                if (string.IsNullOrEmpty(opd.PatientName) || string.IsNullOrEmpty(opd.MobileNo) || string.IsNullOrEmpty(opd.Address) || string.IsNullOrEmpty(opd.DateOfRegistration) || string.IsNullOrEmpty(opd.UserName) || string.IsNullOrEmpty(opd.UnitID) || string.IsNullOrEmpty(opd.Parentage) || string.IsNullOrEmpty(opd.District) || string.IsNullOrEmpty(opd.DoctorID) || string.IsNullOrEmpty(opd.OPDTypeIDFK) || string.IsNullOrEmpty(opd.OBSBookNo) || string.IsNullOrEmpty(opd.IsEmergency) || string.IsNullOrEmpty(opd.IsFollowup) || string.IsNullOrEmpty(opd.IsMLC))
+                if (string.IsNullOrEmpty(opd.PatientName) || string.IsNullOrEmpty(opd.MobileNo) || string.IsNullOrEmpty(opd.Address) || string.IsNullOrEmpty(opd.DateOfRegistration) || string.IsNullOrEmpty(opd.UserName) || string.IsNullOrEmpty(opd.UnitID) || string.IsNullOrEmpty(opd.Parentage) || string.IsNullOrEmpty(opd.District) || string.IsNullOrEmpty(opd.DoctorID) || string.IsNullOrEmpty(opd.OPDTypeIDFK)  || string.IsNullOrEmpty(opd.IsEmergency) || string.IsNullOrEmpty(opd.IsFollowup) || string.IsNullOrEmpty(opd.IsMLC))
                 {
                     rp.Message = "Some Params missing!";
                     return rp;
                 }
 
-                if(opd.OBSBookNo.Length<4)
+                if(opd.OBSBookNo.Length<2 && opd.IsEmergency=="0")
                 {
                     rp.Message = "Invalid Book Number!";
                     rp.Error = opd.OBSBookNo;
@@ -276,12 +276,12 @@ namespace EasioCore
 
 
                   };
-                string qr = "select count(PatientID) as val from Patients where PatientName=@PatientName and MobileNo=@MobileNo and Parentage=@Parentage and DateOfRegistration=@DateOfRegistration AND UnitID=@UnitID  ";
+                string qrdup = "select count(PatientID) as val from Patients where PatientName=@PatientName and MobileNo=@MobileNo and Parentage=@Parentage and DateOfRegistration=@DateOfRegistration AND UnitID=@UnitID  ";
 
                 string qrInsert = "insert into Patients(PatientName,Age,Gender,Address,MobileNo,PhoneNo,DateOfRegistration,UserName,PatientCategory,UnitID,FYear,SystemYear,SystemMonth,AgeUnit,DoctorID,RegTime,Parentage,AadhaarNo,ABHANo,SystemTime,OBSBookNo,District) values (@PatientName,@Age,@Gender,@Address,@MobileNo,@PhoneNo,@DateOfRegistration,@UserName,@PatientCategory,@UnitID,@FYear,@SystemYear,@SystemMonth,@AgeUnit,@DoctorID,@RegTime,@Parentage,@AadhaarNo,@ABHANo,@SystemTime,@OBSBookNo,@District);" +
                     "SELECT isnull(max(PatientID),0) as PatientID FROM Patients where  PatientName=@PatientName and MobileNo=@MobileNo and Parentage=@Parentage and DateOfRegistration=@DateOfRegistration AND UnitID=@UnitID and UserName=@UserName";
 
-                int dup = (int)SqlHelper.ExecuteScalar(SqlHelper.Connect, CommandType.Text, qr, AdUPARA);
+                int dup = (int)SqlHelper.ExecuteScalar(SqlHelper.Connect, CommandType.Text, qrdup, AdUPARA);
 
                 if (dup == 0)
                 {
@@ -479,7 +479,8 @@ namespace EasioCore
                             new SqlParameter ("@ABHANo",opd.ABHANo),
                             new SqlParameter ("@SystemTime",DateTime.Now),
                             new SqlParameter ("@OBSBookNo",opd.OBSBookNo),
-                            new SqlParameter ("@District",opd.District)
+                            new SqlParameter ("@District",opd.District),
+                            new SqlParameter ("@PIDFK",opd.PatientID),
                           
 
 
@@ -487,7 +488,16 @@ namespace EasioCore
 
 
                   };
-                string qr = "select count(PatientID) as val from Patients where PatientName=@PatientName and MobileNo=@MobileNo and Parentage=@Parentage and DateOfRegistration=@DateOfRegistration AND UnitID=@UnitID";
+
+                // Compulsory to check Duplicate Entry in OPDPatients Table 
+                string qrdup = "select count(OPDID) as val from OPDPatients where PIDFK=@PIDFK and RDate=@DateOfRegistration and OPDTypeIDFK=@OPDTypeIDFK";
+
+                int dup = (int)SqlHelper.ExecuteScalar(SqlHelper.Connect, CommandType.Text, qrdup, AdUPARA);
+                if (dup > 0) 
+                {
+                    rp.Message = "Duplicate Patient Entry Not Allowed!";
+                    return rp;
+                }
 
                 string PIDFK = opd.PatientID;
                 string OPDNo = "1";
@@ -664,6 +674,7 @@ namespace EasioCore
                             new SqlParameter ("@OBSBookNo",opd.OBSBookNo),
                             new SqlParameter ("@District",opd.District),
                             new SqlParameter ("@TAmount",opd.TAmount),
+                            new SqlParameter ("@PIDFK",opd.PatientID),
 
 
 
@@ -671,7 +682,15 @@ namespace EasioCore
 
 
                   };
-                string qr = "select count(PatientID) as val from Patients where PatientName=@PatientName and MobileNo=@MobileNo and Parentage=@Parentage and DateOfRegistration=@DateOfRegistration AND UnitID=@UnitID";
+                // Compulsory to check Duplicate Entry in OPDPatients Table 
+                string qrdup = "select count(OPDID) as val from OPDPatients where PIDFK=@PIDFK and RDate=@DateOfRegistration and OPDTypeIDFK=@OPDTypeIDFK";
+
+                int dup = (int)SqlHelper.ExecuteScalar(SqlHelper.Connect, CommandType.Text, qrdup, AdUPARA);
+                if (dup > 0)
+                {
+                    rp.Message = "Duplicate Patient Entry Not Allowed!";
+                    return rp;
+                }
 
                 string PIDFK = opd.PatientID;
                 string OPDNo = "1";

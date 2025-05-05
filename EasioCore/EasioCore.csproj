@@ -259,6 +259,10 @@
     <Compile Include="BLL\IPGTransactions\IPGTransactions.cs" />
     <Compile Include="BLL\LoginBLL\LoginBLL.cs" />
     <Compile Include="BLL\NetworkConnection .cs" />
+    <Compile Include="BLL\NICUOPD\NICUOPDData.cs" />
+    <Compile Include="BLL\NICUOPD\NICUOPDBLL.cs" />
+    <Compile Include="BLL\NICUOPD\nicuopdController.cs" />
+    <Compile Include="BLL\NICUOPD\NICUOPDReportsBLL.cs" />
     <Compile Include="BLL\OPDPatient\drUintsController.cs" />
     <Compile Include="BLL\OPDPatient\DrUnitBLL.cs" />
     <Compile Include="BLL\OPDPatient\DrUnits.cs" />

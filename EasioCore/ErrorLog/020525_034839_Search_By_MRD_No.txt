@@ -1,4 +1,4 @@
-System.Data.SqlClient.SqlException (0x80131904): Could not find stored procedure 'TradeTaxReceipt'.
+System.Data.SqlClient.SqlException (0x80131904): Invalid column name 'TimeOdDeath'.
    at System.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
    at System.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, Boolean callerHasConnectionLock, Boolean asyncClose)
    at System.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
@@ -12,8 +12,8 @@ System.Data.SqlClient.SqlException (0x80131904): Could not find stored procedure
    at System.Data.Common.DbDataAdapter.FillInternal(DataSet dataset, DataTable[] datatables, Int32 startRecord, Int32 maxRecords, String srcTable, IDbCommand command, CommandBehavior behavior)
    at System.Data.Common.DbDataAdapter.Fill(DataSet dataSet, Int32 startRecord, Int32 maxRecords, String srcTable, IDbCommand command, CommandBehavior behavior)
    at System.Data.Common.DbDataAdapter.Fill(DataSet dataSet)
-   at EasioCore.SqlHelper.ExecuteDataset(SqlConnection connection, CommandType commandType, String commandText, SqlParameter[] commandParameters) in F:\Projects\ProjectsOnGit\SMCAPI\EasioCore\DAL\SQLHelper.cs:line 622
-   at EasioCore.SqlHelper.ExecuteDataset(String connectionString, CommandType commandType, String commandText, SqlParameter[] commandParameters) in F:\Projects\ProjectsOnGit\SMCAPI\EasioCore\DAL\SQLHelper.cs:line 534
-   at EasioCore.TaxPayBLL.GetGR_Receipt_Copy_On_RID(String RID) in F:\Projects\ProjectsOnGit\SMCAPI\EasioCore\BLL\TaxPay\TaxPayBLL.cs:line 1154
-ClientConnectionId:d18cf31e-337e-44e3-b2c7-ea4dcf9e7b47
-Error Number:2812,State:62,Class:16
+   at EasioCore.SqlHelper.ExecuteDataset(SqlConnection connection, CommandType commandType, String commandText, SqlParameter[] commandParameters) in E:\Projects\ProjectsOnGit\LDAPI\EasioCore\DAL\SQLHelper.cs:line 622
+   at EasioCore.SqlHelper.ExecuteDataset(String connectionString, CommandType commandType, String commandText, SqlParameter[] commandParameters) in E:\Projects\ProjectsOnGit\LDAPI\EasioCore\DAL\SQLHelper.cs:line 534
+   at EasioCore.IPDBLL.SearchPatientOnMRDNo(String MRDNo) in E:\Projects\ProjectsOnGit\LDAPI\EasioCore\BLL\IPDPatients\IPDBLL.cs:line 553
+ClientConnectionId:0259d2a6-6b6e-41c4-9716-57222f55ac5e
+Error Number:207,State:1,Class:16
