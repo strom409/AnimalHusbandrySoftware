@@ -437,7 +437,7 @@ namespace EasioCore
                                             new SqlParameter("@dTo", UserName_Dates.DOASystem)
 
                                        };
-                string qr = "select IPDID, PatientName, Age, AgeUnit, Gender, Address, Parentage, MobileNo, DOA, DOASystem, AdmissionTime, DOD, DODSystem, DODTime, UnitIDFK, PatientType, IsDischarged, DischargeRemarks, DischargedBy, CauseOfDeath, DischargedType, DateOfDeath, TimeOfDeath, DeliveryDate, DeliveryTime, IsMLC, StayType, BookNoFK, BabyGender, UserName, AadhaarNo, ABHANo, MRDNo, OPDIDFK, District, FYear, SystemYear, SystemMonth, DoctorID,TAmount,MLCRemarks,IsEmergency from IPDPATIENTS where DOASystem between @dFrom and @dTo and PatientType in (1,2)   order by DOASystem";
+                string qr = "select IPDID, PatientName, Age, AgeUnit, Gender, Address, Parentage, MobileNo, DOA, DOASystem, AdmissionTime, DOD, DODSystem, DODTime, UnitIDFK, PatientType, IsDischarged, DischargeRemarks, DischargedBy, CauseOfDeath, DischargedType, DateOfDeath, TimeOfDeath, DeliveryDate, DeliveryTime, IsMLC, StayType, BookNoFK, BabyGender, UserName, AadhaarNo, ABHANo, MRDNo, OPDIDFK, District, FYear, SystemYear, SystemMonth, DoctorID,TAmount,MLCRemarks,IsEmergency from IPDPATIENTS where DOASystem between @dFrom and @dTo and PatientType in (1,2)   order by MRDNo";
 
 
                 DataSet ds = SqlHelper.ExecuteDataset(SqlHelper.Connect, CommandType.Text, qr, param);
@@ -548,7 +548,7 @@ namespace EasioCore
 
                                        };
                 // Both Gynea & BBS
-                string qr = "select IPDID, PatientName, Age, AgeUnit, Gender, Address, Parentage, MobileNo, DOA, DOASystem, AdmissionTime, DOD, DODSystem, DODTime, UnitIDFK, PatientType, IsDischarged, DischargeRemarks, DischargedBy, CauseOfDeath, DischargedType, DateOfDeath, TimeOfDeath, DeliveryDate, DeliveryTime, IsMLC, StayType, BookNoFK, BabyGender, UserName, AadhaarNo, ABHANo, MRDNo, OPDIDFK, District, FYear, SystemYear, SystemMonth, DoctorID,TAmount,MLCRemarks,IsEmergency from IPDPATIENTS where DOASystem between @dFrom and @dTo and PatientType in (1,2)   order by DOASystem";
+                string qr = "select IPDID, PatientName, Age, AgeUnit, Gender, Address, Parentage, MobileNo, DOA, DOASystem, AdmissionTime, DOD, DODSystem, DODTime, UnitIDFK, PatientType, IsDischarged, DischargeRemarks, DischargedBy, CauseOfDeath, DischargedType, DateOfDeath, TimeOfDeath, DeliveryDate, DeliveryTime, IsMLC, StayType, BookNoFK, BabyGender, UserName, AadhaarNo, ABHANo, MRDNo, OPDIDFK, District, FYear, SystemYear, SystemMonth, DoctorID,TAmount,MLCRemarks,IsEmergency from IPDPATIENTS where DOASystem between @dFrom and @dTo and PatientType in (1,2)   order by MRDNo";
 
 
                 DataSet ds = SqlHelper.ExecuteDataset(SqlHelper.Connect, CommandType.Text, qr, param);
@@ -658,7 +658,7 @@ namespace EasioCore
                                             
 
                                        };
-                string qr = "select IPDID, PatientName, Age, AgeUnit, Gender, Address, Parentage, MobileNo, DOA, DOASystem, AdmissionTime, DOD, DODSystem, DODTime, UnitIDFK, PatientType, IsDischarged, DischargeRemarks, DischargedBy, CauseOfDeath, DischargedType, DateOfDeath, TimeOfDeath, DeliveryDate, DeliveryTime,DeliveryType, IsMLC, StayType, BookNoFK, BabyGender, UserName, AadhaarNo, ABHANo, MRDNo, OPDIDFK, District, FYear, SystemYear, SystemMonth, DoctorID,TAmount,MLCRemarks,IsEmergency from IPDPATIENTS where MRDNo=@MRDNo ";
+                string qr = "select IPDID, PatientName, Age, AgeUnit, Gender, Address, Parentage, MobileNo, DOA, DOASystem, AdmissionTime, DOD, DODSystem, DODTime, UnitIDFK, PatientType, IsDischarged, DischargeRemarks, DischargedBy, CauseOfDeath, DischargedType, DateOfDeath, TimeOfDeath, DeliveryDate, DeliveryTime,DeliveryType,DischargedType,BabyGender,DischargedBy, IsMLC, StayType, BookNoFK, BabyGender, UserName, AadhaarNo, ABHANo, MRDNo, OPDIDFK, District, FYear, SystemYear, SystemMonth, DoctorID,TAmount,MLCRemarks,IsEmergency from IPDPATIENTS where MRDNo=@MRDNo ";
 
 
                 DataSet ds = SqlHelper.ExecuteDataset(SqlHelper.Connect, CommandType.Text, qr, param);
@@ -690,6 +690,9 @@ namespace EasioCore
                         Us.IsEmergency = dr["IsEmergency"].ToString();
                         Us.DeliveryTime = dr["DeliveryTime"].ToString();
                         Us.DeliveryType = dr["DeliveryType"].ToString();
+                        Us.DischargedType = dr["DischargedType"].ToString();
+                        Us.BabyGender = dr["BabyGender"].ToString();
+                        Us.DischargedBy = dr["DischargedBy"].ToString();
 
                         Us.DODTime = dr["DODTime"].ToString();
 

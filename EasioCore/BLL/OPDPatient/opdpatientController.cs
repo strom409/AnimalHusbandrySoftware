@@ -99,6 +99,9 @@ namespace EasioCore
                     case 8: // Get  District Wise  Patient List on Date Range & Distric Name
                         return Ok(OPDPatientBLL.AgeAndDateWiseListOfPatients(value));
 
+                    case 9: // Get  District Wise New Patient List on Date Range & Distric Name
+                        return Ok(OPDPatientBLL.NewRegistration_AgeRangeAndDateWiseListOfOBSPatients(value));
+
 
 
 
