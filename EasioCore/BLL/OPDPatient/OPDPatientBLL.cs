@@ -1637,7 +1637,7 @@ namespace EasioCore
                                             new SqlParameter("@AgeTo", Ages[1]),
 
                                        };
-                string qr = "select  PatientID,PatientName,Age,AgeUnit,Gender,Address,MobileNo,DateOfRegistration,UnitID,Parentage,District,OBSBookNo,RDate as FUDate,OPDNo,RTime,IsFollowup,IsEmergency,IsMLC,MLCRemarks,DrIDFK,OPDTypeIDFK,TAmount,UnitIDFK from Patients  inner join OPDPatients  on PatientID=PIDFK and ((select count(OPDID) from OPDPatients where  PatientID=PIDFK)=1) and STime between @dFrom and @dTo and OPDTypeIDFK=1  and Age between @AgeFrom and @AgeTo";
+                string qr = "select  PatientID,PatientName,Age,AgeUnit,Gender,Address,MobileNo,DateOfRegistration,UnitID,Parentage,District,OBSBookNo,RDate as FUDate,OPDNo,RTime,IsFollowup,IsEmergency,IsMLC,MLCRemarks,DrIDFK,OPDTypeIDFK,TAmount,UnitIDFK from Patients  inner join OPDPatients  on PatientID=PIDFK and ((select count(OPDID) from OPDPatients where  PatientID=PIDFK)=1) and RDate between @dFrom and @dTo  and Age between @AgeFrom and @AgeTo";
 
 
                 DataSet ds = SqlHelper.ExecuteDataset(SqlHelper.Connect, CommandType.Text, qr, param);
@@ -1674,6 +1674,124 @@ namespace EasioCore
 
                         if (!string.IsNullOrEmpty(dr["FUDate"].ToString()))
                             Us.DateOfRegistration = Convert.ToDateTime(dr["FUDate"].ToString()).ToString("dd-MM-yyyy");
+
+                        if (!string.IsNullOrEmpty(dr["FUDate"].ToString()))
+                            Us.RDate = Convert.ToDateTime(dr["FUDate"].ToString()).ToString("dd-MM-yyyy");
+
+                        if (!string.IsNullOrEmpty(dr["FUDate"].ToString()))
+                            Us.FUDate = Convert.ToDateTime(dr["FUDate"].ToString()).ToString("dd-MM-yyyy");
+
+
+                        //  Get MasterPageIDs &PageIDs of the User Assigned
+
+                        UList.Add(Us);
+                    }
+
+
+                }
+                //else
+                //{
+                //    Us.UserID = 0;
+                //}
+
+                if (UList.Count > 0)
+                {
+                    rp.Status = 1;
+                    rp.Message = "ok";
+                    rp.ResponseData = UList;
+                }
+                return rp;
+            }
+            catch (Exception er)
+            {
+                rp.IsSuccess = false;
+                rp.Status = -1;
+                rp.Message = "Error: " + er.ToString();
+
+                #region Error Logs
+                ErrorLog el = new ErrorLog();
+                el.Title = "new Patient AgeAndDateWiseListOfPatients";
+                el.PageName = "OPD Patient BLL";
+                el.Error = er.ToString();
+                string erLog = ErrorBLL.CreateErrorLog(el);
+                //if( erLog.Length>1) // IF Error in ErrorLogBLL
+                // rp.Error =  " ErrorLog: " + erLog;
+                #endregion
+                return rp;
+            }
+
+
+        }
+
+        public static Response NewRegistration_AgeRangeAndDistrictAndDateWiseListOfOBSPatients(OPDData Dates) // Both OBS & GYNAE
+        {
+            Response rp = new Response { IsSuccess = true, Status = 0, Message = "No Records Found!" };
+
+
+            try
+            {
+                // SAMPLE OF DATE WITH TIME
+                //declare @dFrom datetime = '2024-11-01 08:00'
+                //  declare @dTo datetime = '2024-11-02 11:59'
+
+                string[] Ages = Dates.Age.Split(',');
+
+                if (Ages.Length != 2)
+                {
+                    rp.Message = "Invalid Age Params!";
+                    return rp;
+                }
+
+                List<OPDData> UList = new List<OPDData>();
+                SqlParameter[] param = {
+
+                                            new SqlParameter("@dFrom", Dates.RDate),
+                                            new SqlParameter("@dTo", Dates.STime),
+                                            new SqlParameter("@AgeFrom", Ages[0]),
+                                            new SqlParameter("@AgeTo", Ages[1]),
+                                            new SqlParameter("@District", Dates.District),
+
+                                       };
+                string qr = "select  PatientID,PatientName,Age,AgeUnit,Gender,Address,MobileNo,DateOfRegistration,RDate,SystemTime,UnitID,Parentage,District,OBSBookNo,RDate as FUDate,OPDNo,RTime,IsFollowup,IsEmergency,IsMLC,MLCRemarks,DrIDFK,OPDTypeIDFK,TAmount,UnitIDFK from Patients  inner join OPDPatients  on PatientID=PIDFK and ((select count(OPDID) from OPDPatients where  PatientID=PIDFK)=1) and RDate between @dFrom and @dTo   and Age between @AgeFrom and @AgeTo and District=@District";
+
+
+                DataSet ds = SqlHelper.ExecuteDataset(SqlHelper.Connect, CommandType.Text, qr, param);
+
+                if (ds.Tables[0].Rows.Count > 0)
+                {
+                    foreach (DataRow dr in ds.Tables[0].Rows)
+                    {
+                        OPDData Us = new OPDData();
+                        Us.PatientID = dr["PatientID"].ToString();
+
+                        Us.PatientName = dr["PatientName"].ToString();
+                        Us.Age = dr["Age"].ToString();
+                        Us.AgeUnit = dr["AgeUnit"].ToString();
+                        Us.Gender = dr["Gender"].ToString();
+                        Us.Address = dr["Address"].ToString();
+                        // Us.UserPhoto= dr["UserFullName"].ToString();
+                        Us.MobileNo = dr["MobileNo"].ToString();
+                        Us.UnitID = dr["UnitID"].ToString();
+                        Us.UnitIDFK = dr["UnitIDFK"].ToString();
+                        Us.Parentage = dr["Parentage"].ToString();
+                        Us.District = dr["District"].ToString();
+                        Us.RegTime = dr["RTime"].ToString();
+                        Us.OPDNo = dr["OPDNo"].ToString();
+                        Us.IsFollowup = dr["IsFollowup"].ToString();
+                        Us.IsMLC = dr["IsMLC"].ToString();
+                        Us.MLCRemarks = dr["MLCRemarks"].ToString();
+                        Us.IsEmergency = dr["IsEmergency"].ToString();
+                        Us.OPDTypeIDFK = dr["OPDTypeIDFK"].ToString();
+                        Us.DoctorID = dr["DrIDFK"].ToString();
+                        Us.OBSBookNo = dr["OBSBookNo"].ToString();
+                        Us.TAmount = dr["TAmount"].ToString();
+
+
+                        if (!string.IsNullOrEmpty(dr["FUDate"].ToString()))
+                            Us.DateOfRegistration = Convert.ToDateTime(dr["FUDate"].ToString()).ToString("dd-MM-yyyy");
+
+                        if (!string.IsNullOrEmpty(dr["FUDate"].ToString()))
+                            Us.RDate = Convert.ToDateTime(dr["FUDate"].ToString()).ToString("dd-MM-yyyy");
 
                         if (!string.IsNullOrEmpty(dr["FUDate"].ToString()))
                             Us.FUDate = Convert.ToDateTime(dr["FUDate"].ToString()).ToString("dd-MM-yyyy");

@@ -15,7 +15,7 @@
       "RelativeMoniker": "D:0:0:{BBD9603A-BA51-4821-BC66-BB90D37EEBF0}|EasioCore\\EasioCore.csproj|solutionrelative:easiocore\\web.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{BBD9603A-BA51-4821-BC66-BB90D37EEBF0}|EasioCore\\EasioCore.csproj|e:\\projects\\projectsongit\\ldapi\\easiocore\\bll\\ipdpatients\\ipdbll.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{BBD9603A-BA51-4821-BC66-BB90D37EEBF0}|EasioCore\\EasioCore.csproj|E:\\Projects\\ProjectsOnGit\\LDAPI\\easiocore\\bll\\ipdpatients\\ipdbll.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{BBD9603A-BA51-4821-BC66-BB90D37EEBF0}|EasioCore\\EasioCore.csproj|solutionrelative:easiocore\\bll\\ipdpatients\\ipdbll.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
@@ -56,7 +56,7 @@
               "RelativeDocumentMoniker": "EasioCore\\BLL\\OPDPatient\\OPDPatientBLL.cs",
               "ToolTip": "E:\\Projects\\ProjectsOnGit\\LDAPI\\EasioCore\\BLL\\OPDPatient\\OPDPatientBLL.cs",
               "RelativeToolTip": "EasioCore\\BLL\\OPDPatient\\OPDPatientBLL.cs",
-              "ViewState": "AgIAAA4FAAAAAAAAAAAcwE8GAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAFgGAAAAAAAAAAAmwGcGAACfAQAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-05-06T10:40:49.434Z",
               "EditorCaption": ""
@@ -108,8 +108,7 @@
               "RelativeToolTip": "EasioCore\\BLL\\IPDPatients\\IPDBLL.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAJ4BAABiAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-04-18T10:03:19.119Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-04-18T10:03:19.119Z"
             },
             {
               "$type": "Document",
@@ -119,10 +118,9 @@
               "RelativeDocumentMoniker": "EasioCore\\BLL\\OPDPatient\\opdpatientController.cs",
               "ToolTip": "E:\\Projects\\ProjectsOnGit\\LDAPI\\EasioCore\\BLL\\OPDPatient\\opdpatientController.cs",
               "RelativeToolTip": "EasioCore\\BLL\\OPDPatient\\opdpatientController.cs",
-              "ViewState": "AgIAAEMAAAAAAAAAAAAawGYAAABLAAAAAAAAAA==",
+              "ViewState": "AgIAAFUAAAAAAAAAAAAawGkAAABMAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-04-25T08:41:00.689Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-04-25T08:41:00.689Z"
             },
             {
               "$type": "Document",
