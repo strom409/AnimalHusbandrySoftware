@@ -633,6 +633,125 @@ namespace EasioCore
 
 
         }
+
+        public static Response DischargeListOnDateAndTimeWiseListOfIPDPatients(IPDData UserName_Dates)
+        {
+            Response rp = new Response { IsSuccess = true, Status = 0, Message = "No Records Found!" };
+
+
+            try
+            {
+                // SAMPLE OF DATE WITH TIME
+                //declare @dFrom datetime = '2024-11-01 08:00'
+                //  declare @dTo datetime = '2024-11-02 11:59'
+
+                if (string.IsNullOrEmpty(UserName_Dates.DOA) || string.IsNullOrEmpty(UserName_Dates.DOASystem))
+                {
+                    rp.Message = "Some Params Missing Check:  DOA & DOASystem";
+                    return rp;
+                }
+
+
+                List<IPDData> UList = new List<IPDData>();
+                SqlParameter[] param = {
+
+                                            new SqlParameter("@dFrom", UserName_Dates.DOA),
+                                            new SqlParameter("@dTo", UserName_Dates.DOASystem)
+
+                                       };
+                // Both Gynea & BBS
+                string qr = "select IPDID, PatientName, Age, AgeUnit, Gender, Address, Parentage, MobileNo, DOA, DOASystem, AdmissionTime, DOD, DODSystem, DODTime, UnitIDFK, PatientType, IsDischarged, DischargeRemarks, DischargedBy, CauseOfDeath, DischargedType, DateOfDeath, TimeOfDeath, DeliveryDate, DeliveryTime, IsMLC, StayType, BookNoFK, BabyGender, UserName, AadhaarNo, ABHANo, MRDNo, OPDIDFK, District, FYear, SystemYear, SystemMonth, DoctorID,TAmount,MLCRemarks,IsEmergency from IPDPATIENTS where DOD between @dFrom and @dTo and PatientType in (1,2) and IsDischarged=1  order by MRDNo";
+
+
+                DataSet ds = SqlHelper.ExecuteDataset(SqlHelper.Connect, CommandType.Text, qr, param);
+
+                if (ds.Tables[0].Rows.Count > 0)
+                {
+                    foreach (DataRow dr in ds.Tables[0].Rows)
+                    {
+                        IPDData Us = new IPDData();
+                        Us.IPDID = dr["IPDID"].ToString();
+                        Us.MRDNo = dr["MRDNo"].ToString();
+
+                        Us.PatientName = dr["PatientName"].ToString();
+                        Us.Age = dr["Age"].ToString();
+                        Us.AgeUnit = dr["AgeUnit"].ToString();
+                        Us.Gender = dr["Gender"].ToString();
+                        Us.Address = dr["Address"].ToString();
+                        // Us.UserPhoto= dr["UserFullName"].ToString();
+                        Us.MobileNo = dr["MobileNo"].ToString();
+
+                        Us.UnitIDFK = dr["UnitIDFK"].ToString();
+                        Us.Parentage = dr["Parentage"].ToString();
+                        Us.District = dr["District"].ToString();
+                        Us.AdmissionTime = dr["AdmissionTime"].ToString();
+                        Us.OPDIDFK = dr["OPDIDFK"].ToString();
+
+                        Us.IsMLC = dr["IsMLC"].ToString();
+                        Us.MLCRemarks = dr["MLCRemarks"].ToString();
+                        Us.IsEmergency = dr["IsEmergency"].ToString();
+                        Us.PatientType = dr["PatientType"].ToString(); // OBS Or Gynae
+                        Us.StayType = dr["StayType"].ToString(); // Full Stay,Short Stay
+                        Us.DoctorID = dr["DoctorID"].ToString();
+                        Us.OBSBookNo = dr["BookNoFK"].ToString();
+                        Us.TAmount = dr["TAmount"].ToString();
+                        Us.DischargeRemarks = dr["DischargeRemarks"].ToString();
+
+
+                        #region Dates
+                        if (!string.IsNullOrEmpty(dr["DOA"].ToString()))
+                            Us.DOA = Convert.ToDateTime(dr["DOA"].ToString()).ToString("dd-MM-yyyy");
+
+                        if (!string.IsNullOrEmpty(dr["DOD"].ToString()))
+                            Us.DOA = Convert.ToDateTime(dr["DOD"].ToString()).ToString("dd-MM-yyyy");
+
+                        if (!string.IsNullOrEmpty(dr["DeliveryDate"].ToString()))
+                            Us.DOA = Convert.ToDateTime(dr["DeliveryDate"].ToString()).ToString("dd-MM-yyyy");
+
+                        if (!string.IsNullOrEmpty(dr["DOASystem"].ToString()))
+                            Us.DOASystem = Convert.ToDateTime(dr["DOASystem"].ToString()).ToString("dd-MM-yyyy");
+
+                        #endregion 
+                        //  Get MasterPageIDs &PageIDs of the User Assigned
+
+                        UList.Add(Us);
+                    }
+
+
+                }
+                //else
+                //{
+                //    Us.UserID = 0;
+                //}
+
+                if (UList.Count > 0)
+                {
+                    rp.Status = 1;
+                    rp.Message = "ok";
+                    rp.ResponseData = UList;
+                }
+                return rp;
+            }
+            catch (Exception er)
+            {
+                rp.IsSuccess = false;
+                rp.Status = -1;
+                rp.Message = "Error: " + er.ToString();
+
+                #region Error Logs
+                ErrorLog el = new ErrorLog();
+                el.Title = "IPD Patient List On Date & UserName";
+                el.PageName = "IPD Patient BLL";
+                el.Error = er.ToString();
+                string erLog = ErrorBLL.CreateErrorLog(el);
+                //if( erLog.Length>1) // IF Error in ErrorLogBLL
+                // rp.Error =  " ErrorLog: " + erLog;
+                #endregion
+                return rp;
+            }
+
+
+        }
         public static Response SearchPatientOnMRDNo(string MRDNo)
         {
             Response rp = new Response { IsSuccess = true, Status = 0, Message = "No Records Found!" };

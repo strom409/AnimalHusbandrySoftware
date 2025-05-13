@@ -74,6 +74,9 @@ namespace EasioCore
                     case 9: // Get IPD Patient List on  Dates [with Time] for Registration User [Full Stay Gynae & OBS]
                         return Ok(IPDBLL.DateAndTimeWiseListOfIPDPatients(value));
 
+                    case 10: // Get Dischaged List Of Patient on  Dates [with Time] for Registration User [Full Stay Gynae & OBS]
+                        return Ok(IPDBLL.DischargeListOnDateAndTimeWiseListOfIPDPatients(value));
+
 
                 }
 
