@@ -15,7 +15,7 @@
     <AppDesignerFolder>Properties</AppDesignerFolder>
     <RootNamespace>EasioCore</RootNamespace>
     <AssemblyName>EasioCore</AssemblyName>
-    <TargetFrameworkVersion>v4.6.2</TargetFrameworkVersion>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
     <MvcBuildViews>false</MvcBuildViews>
     <UseIISExpress>true</UseIISExpress>
     <IISExpressSSLPort />
@@ -26,6 +26,7 @@
     <NuGetPackageImportStamp>
     </NuGetPackageImportStamp>
     <Use64BitIISExpress />
+    <TargetFrameworkProfile />
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <DebugSymbols>true</DebugSymbols>
@@ -52,6 +53,7 @@
     <Reference Include="Microsoft.CSharp" />
     <Reference Include="System" />
     <Reference Include="System.Data" />
+    <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="System.Drawing" />
     <Reference Include="System.Net.Http.Formatting, Version=5.2.7.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <HintPath>..\packages\Microsoft.AspNet.WebApi.Client.5.2.7\lib\net45\System.Net.Http.Formatting.dll</HintPath>
@@ -61,11 +63,11 @@
       <HintPath>..\packages\Microsoft.AspNet.Cors.5.2.7\lib\net45\System.Web.Cors.dll</HintPath>
       <Private>True</Private>
     </Reference>
+    <Reference Include="System.Web.DynamicData" />
     <Reference Include="System.Web.Entity" />
     <Reference Include="System.Web.ApplicationServices" />
     <Reference Include="System.ComponentModel.DataAnnotations" />
-    <Reference Include="System.Core" />
-    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Web.Extensions" />
     <Reference Include="System.Web.Http, Version=5.2.7.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <HintPath>..\packages\Microsoft.AspNet.WebApi.Core.5.2.7\lib\net45\System.Web.Http.dll</HintPath>
       <Private>True</Private>
@@ -74,7 +76,6 @@
       <HintPath>..\packages\Microsoft.AspNet.WebApi.Cors.5.2.7\lib\net45\System.Web.Http.Cors.dll</HintPath>
       <Private>True</Private>
     </Reference>
-    <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Web" />
     <Reference Include="System.Web.Abstractions" />
     <Reference Include="System.Web.Routing" />
@@ -122,6 +123,7 @@
       <Private>True</Private>
       <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.3\lib\net45\System.Web.WebPages.Razor.dll</HintPath>
     </Reference>
+    <Reference Include="System.Xml.Linq" />
     <Reference Include="WebApiContrib.Formatting.Jsonp, Version=3.0.2.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\packages\WebApiContrib.Formatting.Jsonp.3.0.2\lib\net45\WebApiContrib.Formatting.Jsonp.dll</HintPath>
     </Reference>
@@ -226,6 +228,43 @@
     <Compile Include="Areas\HelpPage\SampleGeneration\TextSample.cs" />
     <Compile Include="Areas\HelpPage\XmlDocumentationProvider.cs" />
     <Compile Include="BasicAuthorization.cs" />
+    <Compile Include="BLL\AnimalMaster\ACBLL.cs" />
+    <Compile Include="BLL\AnimalMaster\acController.cs" />
+    <Compile Include="BLL\AnimalMaster\ACDTO.cs" />
+    <Compile Include="BLL\AnimalRegistration\AnimalBLL.cs" />
+    <Compile Include="BLL\AnimalRegistration\animalController.cs" />
+    <Compile Include="BLL\AnimalRegistration\AnimalDBBLL.cs" />
+    <Compile Include="BLL\AnimalRegistration\AnimalDTO.cs" />
+    <Compile Include="BLL\AnimalRegistration\AnimalRegistration.cs" />
+    <Compile Include="BLL\AnimalRegistration\AnimalTreatmentBLL.cs" />
+    <Compile Include="BLL\AnimalRegistration\BDDTO.cs" />
+    <Compile Include="BLL\AnimalSurgery\AnimalSItems.cs" />
+    <Compile Include="BLL\AnimalSurgery\AnimalSItemsBLL.cs" />
+    <Compile Include="BLL\AnimalSurgery\AnimalSItemsController.cs" />
+    <Compile Include="BLL\AnimalSurgery\AnimaSurgeryData.cs" />
+    <Compile Include="BLL\AnimalSurgery\SGTypes.cs" />
+    <Compile Include="BLL\AnimalSurgery\SurgeryBLL.cs" />
+    <Compile Include="BLL\AnimalSurgery\SurgeryController.cs" />
+    <Compile Include="BLL\AnimalSurgery\SurgeryItem.cs" />
+    <Compile Include="BLL\AnimalSurgery\SurgeryItemsBLL.cs" />
+    <Compile Include="BLL\AnimalSurgery\SurgeryItemsController.cs" />
+    <Compile Include="BLL\AnimalTests\AgeGroup.cs" />
+    <Compile Include="BLL\AnimalTests\Labs.cs" />
+    <Compile Include="BLL\AnimalTests\LabsController.cs" />
+    <Compile Include="BLL\AnimalTests\PatientTest.cs" />
+    <Compile Include="BLL\AnimalTests\PatientTestBLL.cs" />
+    <Compile Include="BLL\AnimalTests\PatientTestController.cs" />
+    <Compile Include="BLL\AnimalTests\PatientTestParam.cs" />
+    <Compile Include="BLL\AnimalTests\TestBLL.cs" />
+    <Compile Include="BLL\AnimalTests\TestCategory.cs" />
+    <Compile Include="BLL\AnimalTests\TestCategoryController.cs" />
+    <Compile Include="BLL\AnimalTests\TestController.cs" />
+    <Compile Include="BLL\AnimalTests\TestMasterBLL.cs" />
+    <Compile Include="BLL\AnimalTests\TestParam.cs" />
+    <Compile Include="BLL\AnimalTests\TestParamBLL.cs" />
+    <Compile Include="BLL\AnimalTests\TestParamController.cs" />
+    <Compile Include="BLL\AnimalTests\TestProp.cs" />
+    <Compile Include="BLL\AnimalTests\Tests.cs" />
     <Compile Include="BLL\BarCode\Barcode.cs" />
     <Compile Include="BLL\CacheBLL\CasheBLL.cs" />
     <Compile Include="BLL\DashBoard\DashDetails.cs" />
@@ -251,6 +290,7 @@
     <Compile Include="BLL\Inventory\BrandBLL.cs" />
     <Compile Include="BLL\IPDPatients\IPDBLL.cs" />
     <Compile Include="BLL\IPDPatients\IPDController.cs" />
+    <Compile Include="BLL\IPDPatients\IPDCorrectionData.cs" />
     <Compile Include="BLL\IPDPatients\IPDData.cs" />
     <Compile Include="BLL\IPGTransactions\IPGBLL.cs" />
     <Compile Include="BLL\IPGTransactions\IPGController.cs" />

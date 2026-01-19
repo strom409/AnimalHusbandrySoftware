@@ -92,8 +92,31 @@ namespace EasioCore
         }
 
         // PUT: api/IPD/5
-        public void Put(int id, [FromBody]string value)
+        public IHttpActionResult Put(int id, [FromBody]IPDCorrectionData value)
         {
+            Response rp = new Response { IsSuccess = true, Status = 0, Message = "Invalid Action Type", ResponseData = null };
+            try
+            {
+
+                switch (id)
+                {
+                    case 1: // Correction In IPD Patient (OBS)
+                        return Ok(IPDBLL.CorrectionOBSIPDPatient(value));
+
+                
+
+
+                }
+
+                return Ok(rp);
+            }
+            catch (Exception er)
+            {
+                rp.IsSuccess = false;
+                rp.Status = -1;
+                rp.Message = "Error at Controller Get Method: " + er.ToString();
+                return Ok(rp);
+            }
         }
 
         // DELETE: api/IPD/5

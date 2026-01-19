@@ -156,19 +156,19 @@ namespace EasioCore
                 new SqlParameter("@PW",Encryption.Encrypt(AdU.UserPassword,Encryption.key)),
                 new SqlParameter ("@Activation","True"),
 
-                new SqlParameter ("@Current_Session",AdU.Current_Session),
+                new SqlParameter ("@Current_Session","NA"),
 
                 new SqlParameter ("@UserAddress",AdU.UserAddress),
                 new SqlParameter ("@UserEmail",AdU.UserEmail),
                 new SqlParameter ("@UserFullName",AdU.UserFullName),
-                new SqlParameter ("@UserLogoPath",AdU.UserLogoPath),
+                new SqlParameter ("@UserLogoPath","user.png"),
                 //new SqlParameter ("@UserName",AdU.UserName),
                 //new SqlParameter ("@UserPassword",AdU.UserPassword),
                 new SqlParameter ("@UserPhoneNo",AdU.UserPhoneNo),
                 new SqlParameter ("@UserRemarks",AdU.UserRemarks),
                 new SqlParameter ("@UserTypeID",AdU.UserTypeID),
-                new SqlParameter ("@LabIDFK",AdU.LabIDFK),
-                new SqlParameter ("@DoctorIDFK",AdU.DoctorIDFK)
+                new SqlParameter ("@LabIDFK","0"),
+                new SqlParameter ("@DoctorIDFK","0")
 
 
             };

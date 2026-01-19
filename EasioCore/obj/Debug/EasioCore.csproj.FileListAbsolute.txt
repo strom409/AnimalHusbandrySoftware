@@ -183,3 +183,51 @@ E:\Projects\ProjectsOnGit\LDAPI\EasioCore\obj\Debug\EasioCore.csproj.CoreCompile
 E:\Projects\ProjectsOnGit\LDAPI\EasioCore\obj\Debug\EasioCore.csproj.Up2Date
 E:\Projects\ProjectsOnGit\LDAPI\EasioCore\obj\Debug\EasioCore.dll
 E:\Projects\ProjectsOnGit\LDAPI\EasioCore\obj\Debug\EasioCore.pdb
+E:\Projects\ProjectsOnGit\AnimalHBAPI\EasioCore\bin\roslyn\csc.exe
+E:\Projects\ProjectsOnGit\AnimalHBAPI\EasioCore\bin\roslyn\Microsoft.Build.Tasks.CodeAnalysis.dll
+E:\Projects\ProjectsOnGit\AnimalHBAPI\EasioCore\bin\roslyn\Microsoft.CodeAnalysis.CSharp.dll
+E:\Projects\ProjectsOnGit\AnimalHBAPI\EasioCore\bin\roslyn\Microsoft.CodeAnalysis.dll
+E:\Projects\ProjectsOnGit\AnimalHBAPI\EasioCore\bin\roslyn\Microsoft.CodeAnalysis.VisualBasic.dll
+E:\Projects\ProjectsOnGit\AnimalHBAPI\EasioCore\bin\roslyn\Microsoft.CSharp.Core.targets
+E:\Projects\ProjectsOnGit\AnimalHBAPI\EasioCore\bin\roslyn\Microsoft.VisualBasic.Core.targets
+E:\Projects\ProjectsOnGit\AnimalHBAPI\EasioCore\bin\roslyn\System.Collections.Immutable.dll
+E:\Projects\ProjectsOnGit\AnimalHBAPI\EasioCore\bin\roslyn\System.Reflection.Metadata.dll
+E:\Projects\ProjectsOnGit\AnimalHBAPI\EasioCore\bin\roslyn\vbc.exe
+E:\Projects\ProjectsOnGit\AnimalHBAPI\EasioCore\bin\roslyn\VBCSCompiler.exe
+E:\Projects\ProjectsOnGit\AnimalHBAPI\EasioCore\bin\roslyn\VBCSCompiler.exe.config
+E:\Projects\ProjectsOnGit\AnimalHBAPI\EasioCore\bin\EasioCore.dll.config
+E:\Projects\ProjectsOnGit\AnimalHBAPI\EasioCore\bin\EasioCore.dll
+E:\Projects\ProjectsOnGit\AnimalHBAPI\EasioCore\bin\EasioCore.pdb
+E:\Projects\ProjectsOnGit\AnimalHBAPI\EasioCore\bin\WebApiContrib.Formatting.Jsonp.dll
+E:\Projects\ProjectsOnGit\AnimalHBAPI\EasioCore\bin\WebApiContrib.Formatting.Jsonp.pdb
+E:\Projects\ProjectsOnGit\AnimalHBAPI\EasioCore\obj\Debug\EasioCore.csproj.AssemblyReference.cache
+E:\Projects\ProjectsOnGit\AnimalHBAPI\EasioCore\obj\Debug\EasioCore.SQLRES.NewRegistrationSQL.resources
+E:\Projects\ProjectsOnGit\AnimalHBAPI\EasioCore\obj\Debug\EasioCore.csproj.GenerateResource.cache
+E:\Projects\ProjectsOnGit\AnimalHBAPI\EasioCore\obj\Debug\EasioCore.csproj.CoreCompileInputs.cache
+E:\Projects\ProjectsOnGit\AnimalHBAPI\EasioCore\obj\Debug\EasioCore.csproj.Up2Date
+E:\Projects\ProjectsOnGit\AnimalHBAPI\EasioCore\obj\Debug\EasioCore.dll
+E:\Projects\ProjectsOnGit\AnimalHBAPI\EasioCore\obj\Debug\EasioCore.pdb
+E:\Animal Husbandry\AnimalHBAPI\EasioCore\bin\roslyn\csc.exe
+E:\Animal Husbandry\AnimalHBAPI\EasioCore\bin\roslyn\Microsoft.Build.Tasks.CodeAnalysis.dll
+E:\Animal Husbandry\AnimalHBAPI\EasioCore\bin\roslyn\Microsoft.CodeAnalysis.CSharp.dll
+E:\Animal Husbandry\AnimalHBAPI\EasioCore\bin\roslyn\Microsoft.CodeAnalysis.dll
+E:\Animal Husbandry\AnimalHBAPI\EasioCore\bin\roslyn\Microsoft.CodeAnalysis.VisualBasic.dll
+E:\Animal Husbandry\AnimalHBAPI\EasioCore\bin\roslyn\Microsoft.CSharp.Core.targets
+E:\Animal Husbandry\AnimalHBAPI\EasioCore\bin\roslyn\Microsoft.VisualBasic.Core.targets
+E:\Animal Husbandry\AnimalHBAPI\EasioCore\bin\roslyn\System.Collections.Immutable.dll
+E:\Animal Husbandry\AnimalHBAPI\EasioCore\bin\roslyn\System.Reflection.Metadata.dll
+E:\Animal Husbandry\AnimalHBAPI\EasioCore\bin\roslyn\vbc.exe
+E:\Animal Husbandry\AnimalHBAPI\EasioCore\bin\roslyn\VBCSCompiler.exe
+E:\Animal Husbandry\AnimalHBAPI\EasioCore\bin\roslyn\VBCSCompiler.exe.config
+E:\Animal Husbandry\AnimalHBAPI\EasioCore\bin\EasioCore.dll.config
+E:\Animal Husbandry\AnimalHBAPI\EasioCore\bin\EasioCore.dll
+E:\Animal Husbandry\AnimalHBAPI\EasioCore\bin\EasioCore.pdb
+E:\Animal Husbandry\AnimalHBAPI\EasioCore\bin\WebApiContrib.Formatting.Jsonp.dll
+E:\Animal Husbandry\AnimalHBAPI\EasioCore\bin\WebApiContrib.Formatting.Jsonp.pdb
+E:\Animal Husbandry\AnimalHBAPI\EasioCore\obj\Debug\EasioCore.csproj.AssemblyReference.cache
+E:\Animal Husbandry\AnimalHBAPI\EasioCore\obj\Debug\EasioCore.SQLRES.NewRegistrationSQL.resources
+E:\Animal Husbandry\AnimalHBAPI\EasioCore\obj\Debug\EasioCore.csproj.GenerateResource.cache
+E:\Animal Husbandry\AnimalHBAPI\EasioCore\obj\Debug\EasioCore.csproj.CoreCompileInputs.cache
+E:\Animal Husbandry\AnimalHBAPI\EasioCore\obj\Debug\EasioCore.csproj.Up2Date
+E:\Animal Husbandry\AnimalHBAPI\EasioCore\obj\Debug\EasioCore.dll
+E:\Animal Husbandry\AnimalHBAPI\EasioCore\obj\Debug\EasioCore.pdb

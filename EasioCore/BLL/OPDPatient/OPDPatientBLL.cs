@@ -1752,7 +1752,7 @@ namespace EasioCore
                                             new SqlParameter("@District", Dates.District),
 
                                        };
-                string qr = "select  PatientID,PatientName,Age,AgeUnit,Gender,Address,MobileNo,DateOfRegistration,RDate,SystemTime,UnitID,Parentage,District,OBSBookNo,RDate as FUDate,OPDNo,RTime,IsFollowup,IsEmergency,IsMLC,MLCRemarks,DrIDFK,OPDTypeIDFK,TAmount,UnitIDFK from Patients  inner join OPDPatients  on PatientID=PIDFK and ((select count(OPDID) from OPDPatients where  PatientID=PIDFK)=1) and RDate between @dFrom and @dTo   and Age between @AgeFrom and @AgeTo and District=@District";
+                string qr = "select  PatientID,PatientName,Age,AgeUnit,Gender,Address,MobileNo,DateOfRegistration,RDate,SystemTime,UnitID,Parentage,District,OBSBookNo,RDate as FUDate,OPDNo,RTime,IsFollowup,IsEmergency,IsMLC,MLCRemarks,DrIDFK,OPDTypeIDFK,TAmount,UnitIDFK from Patients  inner join OPDPatients  on PatientID=PIDFK and ((select count(OPDID) from OPDPatients where  PatientID=PIDFK)=1) and SystemTime between @dFrom and @dTo   and Age between @AgeFrom and @AgeTo and District=@District";
 
 
                 DataSet ds = SqlHelper.ExecuteDataset(SqlHelper.Connect, CommandType.Text, qr, param);
@@ -1814,6 +1814,10 @@ namespace EasioCore
                     rp.Status = 1;
                     rp.Message = "ok";
                     rp.ResponseData = UList;
+                }
+                else
+                {
+                    rp.Message = Dates.RDate + "," + Dates.STime + "," + Dates.District;
                 }
                 return rp;
             }

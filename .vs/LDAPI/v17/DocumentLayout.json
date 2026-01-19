@@ -3,16 +3,12 @@
   "WorkspaceRootPath": "E:\\Projects\\ProjectsOnGit\\LDAPI\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{BBD9603A-BA51-4821-BC66-BB90D37EEBF0}|EasioCore\\EasioCore.csproj|e:\\projects\\projectsongit\\ldapi\\easiocore\\bll\\opdpatient\\opdpatientbll.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{BBD9603A-BA51-4821-BC66-BB90D37EEBF0}|EasioCore\\EasioCore.csproj|solutionrelative:easiocore\\bll\\opdpatient\\opdpatientbll.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{BBD9603A-BA51-4821-BC66-BB90D37EEBF0}|EasioCore\\EasioCore.csproj|E:\\Projects\\ProjectsOnGit\\LDAPI\\easiocore\\bll\\opdpatient\\opdpatientcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{BBD9603A-BA51-4821-BC66-BB90D37EEBF0}|EasioCore\\EasioCore.csproj|solutionrelative:easiocore\\bll\\opdpatient\\opdpatientcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{BBD9603A-BA51-4821-BC66-BB90D37EEBF0}|EasioCore\\EasioCore.csproj|E:\\Projects\\ProjectsOnGit\\LDAPI\\easiocore\\web.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
       "RelativeMoniker": "D:0:0:{BBD9603A-BA51-4821-BC66-BB90D37EEBF0}|EasioCore\\EasioCore.csproj|solutionrelative:easiocore\\web.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BBD9603A-BA51-4821-BC66-BB90D37EEBF0}|EasioCore\\EasioCore.csproj|e:\\projects\\projectsongit\\ldapi\\easiocore\\bll\\opdpatient\\opdpatientbll.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BBD9603A-BA51-4821-BC66-BB90D37EEBF0}|EasioCore\\EasioCore.csproj|solutionrelative:easiocore\\bll\\opdpatient\\opdpatientbll.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{BBD9603A-BA51-4821-BC66-BB90D37EEBF0}|EasioCore\\EasioCore.csproj|E:\\Projects\\ProjectsOnGit\\LDAPI\\easiocore\\bll\\ipdpatients\\ipdbll.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -23,8 +19,16 @@
       "RelativeMoniker": "D:0:0:{BBD9603A-BA51-4821-BC66-BB90D37EEBF0}|EasioCore\\EasioCore.csproj|solutionrelative:easiocore\\bll\\ipdpatients\\ipdcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
+      "AbsoluteMoniker": "D:0:0:{BBD9603A-BA51-4821-BC66-BB90D37EEBF0}|EasioCore\\EasioCore.csproj|E:\\Projects\\ProjectsOnGit\\LDAPI\\easiocore\\bll\\ipdpatients\\ipdcorrectiondata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BBD9603A-BA51-4821-BC66-BB90D37EEBF0}|EasioCore\\EasioCore.csproj|solutionrelative:easiocore\\bll\\ipdpatients\\ipdcorrectiondata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{BBD9603A-BA51-4821-BC66-BB90D37EEBF0}|EasioCore\\EasioCore.csproj|E:\\Projects\\ProjectsOnGit\\LDAPI\\easiocore\\bll\\ipdpatients\\ipddata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{BBD9603A-BA51-4821-BC66-BB90D37EEBF0}|EasioCore\\EasioCore.csproj|solutionrelative:easiocore\\bll\\ipdpatients\\ipddata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BBD9603A-BA51-4821-BC66-BB90D37EEBF0}|EasioCore\\EasioCore.csproj|E:\\Projects\\ProjectsOnGit\\LDAPI\\easiocore\\bll\\opdpatient\\opdpatientcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BBD9603A-BA51-4821-BC66-BB90D37EEBF0}|EasioCore\\EasioCore.csproj|solutionrelative:easiocore\\bll\\opdpatient\\opdpatientcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{BBD9603A-BA51-4821-BC66-BB90D37EEBF0}|EasioCore\\EasioCore.csproj|E:\\Projects\\ProjectsOnGit\\LDAPI\\easiocore\\bll\\nicuopd\\nicuopddata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -42,7 +46,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 1,
+          "SelectedChildIndex": 3,
           "Children": [
             {
               "$type": "Bookmark",
@@ -50,20 +54,32 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 1,
               "Title": "OPDPatientBLL.cs",
               "DocumentMoniker": "E:\\Projects\\ProjectsOnGit\\LDAPI\\EasioCore\\BLL\\OPDPatient\\OPDPatientBLL.cs",
               "RelativeDocumentMoniker": "EasioCore\\BLL\\OPDPatient\\OPDPatientBLL.cs",
               "ToolTip": "E:\\Projects\\ProjectsOnGit\\LDAPI\\EasioCore\\BLL\\OPDPatient\\OPDPatientBLL.cs",
               "RelativeToolTip": "EasioCore\\BLL\\OPDPatient\\OPDPatientBLL.cs",
-              "ViewState": "AgIAAFgGAAAAAAAAAAAmwGcGAACfAQAAAAAAAA==",
+              "ViewState": "AgIAAPwGAAAAAAAAAAAwwBsHAABYAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-05-06T10:40:49.434Z",
+              "WhenOpened": "2025-06-19T10:43:08.436Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 4,
+              "Title": "IPDCorrectionData.cs",
+              "DocumentMoniker": "E:\\Projects\\ProjectsOnGit\\LDAPI\\EasioCore\\BLL\\IPDPatients\\IPDCorrectionData.cs",
+              "RelativeDocumentMoniker": "EasioCore\\BLL\\IPDPatients\\IPDCorrectionData.cs",
+              "ToolTip": "E:\\Projects\\ProjectsOnGit\\LDAPI\\EasioCore\\BLL\\IPDPatients\\IPDCorrectionData.cs",
+              "RelativeToolTip": "EasioCore\\BLL\\IPDPatients\\IPDCorrectionData.cs",
+              "ViewState": "AgIAACAAAAAAAAAAAAAAAAcAAAADAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-02T06:10:13.169Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
               "Title": "Web.config",
               "DocumentMoniker": "E:\\Projects\\ProjectsOnGit\\LDAPI\\EasioCore\\Web.config",
               "RelativeDocumentMoniker": "EasioCore\\Web.config",
@@ -82,49 +98,49 @@
               "RelativeDocumentMoniker": "EasioCore\\BLL\\IPDPatients\\IPDData.cs",
               "ToolTip": "E:\\Projects\\ProjectsOnGit\\LDAPI\\EasioCore\\BLL\\IPDPatients\\IPDData.cs",
               "RelativeToolTip": "EasioCore\\BLL\\IPDPatients\\IPDData.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAACUAAAAxAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABYAAAAqAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-05-02T09:08:21.534Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 3,
               "Title": "IPDController.cs",
               "DocumentMoniker": "E:\\Projects\\ProjectsOnGit\\LDAPI\\EasioCore\\BLL\\IPDPatients\\IPDController.cs",
               "RelativeDocumentMoniker": "EasioCore\\BLL\\IPDPatients\\IPDController.cs",
               "ToolTip": "E:\\Projects\\ProjectsOnGit\\LDAPI\\EasioCore\\BLL\\IPDPatients\\IPDController.cs",
               "RelativeToolTip": "EasioCore\\BLL\\IPDPatients\\IPDController.cs",
-              "ViewState": "AgIAAAYAAAAAAAAAAAAAAAkAAAAZAAAAAAAAAA==",
+              "ViewState": "AgIAABAAAAAAAAAAAAAQwGcAAABAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-04-28T10:49:12.538Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 2,
               "Title": "IPDBLL.cs",
               "DocumentMoniker": "E:\\Projects\\ProjectsOnGit\\LDAPI\\EasioCore\\BLL\\IPDPatients\\IPDBLL.cs",
               "RelativeDocumentMoniker": "EasioCore\\BLL\\IPDPatients\\IPDBLL.cs",
               "ToolTip": "E:\\Projects\\ProjectsOnGit\\LDAPI\\EasioCore\\BLL\\IPDPatients\\IPDBLL.cs",
               "RelativeToolTip": "EasioCore\\BLL\\IPDPatients\\IPDBLL.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAJ4BAABiAAAAAAAAAA==",
+              "ViewState": "AgIAANYAAAAAAAAAAAAQwMACAAAdAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-04-18T10:03:19.119Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 6,
               "Title": "opdpatientController.cs",
               "DocumentMoniker": "E:\\Projects\\ProjectsOnGit\\LDAPI\\EasioCore\\BLL\\OPDPatient\\opdpatientController.cs",
               "RelativeDocumentMoniker": "EasioCore\\BLL\\OPDPatient\\opdpatientController.cs",
               "ToolTip": "E:\\Projects\\ProjectsOnGit\\LDAPI\\EasioCore\\BLL\\OPDPatient\\opdpatientController.cs",
               "RelativeToolTip": "EasioCore\\BLL\\OPDPatient\\opdpatientController.cs",
-              "ViewState": "AgIAAFUAAAAAAAAAAAAawGkAAABMAAAAAAAAAA==",
+              "ViewState": "AgIAABMAAAAAAAAAAAA8wGkAAABUAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-04-25T08:41:00.689Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 7,
               "Title": "NICUOPDData.cs",
               "DocumentMoniker": "E:\\Projects\\ProjectsOnGit\\LDAPI\\EasioCore\\BLL\\NICUOPD\\NICUOPDData.cs",
               "RelativeDocumentMoniker": "EasioCore\\BLL\\NICUOPD\\NICUOPDData.cs",
@@ -136,7 +152,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 8,
               "Title": "drUintsController.cs",
               "DocumentMoniker": "E:\\Projects\\ProjectsOnGit\\LDAPI\\EasioCore\\BLL\\OPDPatient\\drUintsController.cs",
               "RelativeDocumentMoniker": "EasioCore\\BLL\\OPDPatient\\drUintsController.cs",

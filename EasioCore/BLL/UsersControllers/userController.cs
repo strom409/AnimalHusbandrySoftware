@@ -7,7 +7,7 @@ using System.Web.Http;
 
 namespace EasioCore.Controllers
 {
-    [BasicAuthentication]
+   // [BasicAuthentication]
     public class userController : ApiController
     {
         // GET: api/user
@@ -84,12 +84,14 @@ namespace EasioCore.Controllers
 
         // POST: api/user
         //[BasicAuthentication]
+       // [BasicAuthentication]
         public IHttpActionResult Post([FromBody]User value)
         {
             return Ok(userBLL.addNewUSer(value));
         }
 
         // PUT: api/user/5
+       // [BasicAuthentication]
         public IHttpActionResult Put(int id, [FromBody] User value)
         {
             Response rp = new Response { IsSuccess = true, Status = 0, Message = "Invalid Type ID", ResponseData = null };

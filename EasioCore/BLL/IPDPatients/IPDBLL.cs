@@ -211,6 +211,160 @@ namespace EasioCore
 
         #endregion
 
+        #region Correction In IPDpatient OBS
+        public static Response CorrectionOBSIPDPatient(IPDCorrectionData ipd)
+        {
+            Response rp = new Response { IsSuccess = true, Status = 0, Message = "IPD Patient Correction Failed!" };
+
+            try
+            {
+                if (string.IsNullOrEmpty(ipd.ChangeRemarks) ||  string.IsNullOrEmpty(ipd.IPDIDFK) ||  string.IsNullOrEmpty(ipd.PatientName) || string.IsNullOrEmpty(ipd.MobileNo) || string.IsNullOrEmpty(ipd.Address) ||  string.IsNullOrEmpty(ipd.ChangedBy)  || string.IsNullOrEmpty(ipd.Parentage) || string.IsNullOrEmpty(ipd.District) || string.IsNullOrEmpty(ipd.ChangeType)   || string.IsNullOrEmpty(ipd.MobileNo) || string.IsNullOrEmpty(ipd.District) || string.IsNullOrEmpty(ipd.Age) || string.IsNullOrEmpty(ipd.AgeUnit) || string.IsNullOrEmpty(ipd.FilePath) || string.IsNullOrEmpty(ipd.MRDNoK))
+                {
+                    rp.Message = "Some Params missing !";
+                    return rp;
+                }
+
+
+                if (ipd.PatientType != "1") // 1 for OBS
+                {
+                    rp.Message = "Invalid Patient Type ";
+                    return rp;
+                }
+
+
+                #region Get A copy of Data From IPDPatient Table and Add In IPDPAtientCorrection Table
+
+                SqlParameter[] pp = { 
+                                        new SqlParameter("@IPDID",ipd.IPDIDFK),
+                                        new SqlParameter("@MRDNo",ipd.MRDNoK),
+                                     }; 
+
+                string qrGet = "select IPDID, PatientName, Age, AgeUnit, Gender, Address, Parentage, MobileNo, DOA, DOASystem, AdmissionTime, DOD, DODSystem, DODTime, UnitIDFK, PatientType, IsDischarged, DischargeRemarks, DischargedBy, CauseOfDeath, DischargedType, DateOfDeath, TimeOfDeath, DeliveryDate, DeliveryTime, IsMLC, StayType, BookNoFK, BabyGender, UserName, AadhaarNo, ABHANo, MRDNo, OPDIDFK, District, FYear, SystemYear, SystemMonth, DoctorID,TAmount,MLCRemarks,IsEmergency from IPDPATIENTS where IPDID=@IPDID and MRDNo=@MRDNo";
+
+
+                DataSet dsCopy = SqlHelper.ExecuteDataset(SqlHelper.Connect, CommandType.Text, qrGet, pp);
+                int tr = 0;
+                if (dsCopy.Tables[0].Rows.Count > 0 && dsCopy!=null )
+                {
+                    DataRow dr = dsCopy.Tables[0].Rows[0];
+
+                       
+                    SqlParameter[] ppAddInCoreectionTble = {
+
+                                        new SqlParameter("@IPDIDFK",dr["IPDID"].ToString()),
+                                        new SqlParameter("@MRDNoFK",dr["MRDNo"].ToString()),
+                                        new SqlParameter("@PatientName",dr["PatientName"].ToString()),
+                                        new SqlParameter("@Age",dr["Age"].ToString()),
+                                        new SqlParameter("@AgeUnit",dr["AgeUnit"].ToString()),
+                                        new SqlParameter("@Address",dr["Address"].ToString()),
+                                        new SqlParameter("@Parentage",dr["Parentage"].ToString()),
+                                        new SqlParameter("@MobileNo",dr["MobileNo"].ToString()),
+                                        new SqlParameter("@District",dr["District"].ToString()),
+                                        new SqlParameter("@BabyGender",dr["BabyGender"].ToString()),
+                                        new SqlParameter("@PatientType",dr["PatientType"].ToString()),
+
+                                        // Bellow Params From UI
+                                        new SqlParameter("@ChangedBy",ipd.ChangedBy),
+                                        new SqlParameter("@ChangedOn",DateTime.Now.ToString("MM-dd-yyyy")),
+                                        new SqlParameter("@ChangeTime",DateTime.Now.ToString("hh:mm tt")),
+                                        new SqlParameter("@ChangeRemarks",ipd.ChangeRemarks),
+                                        new SqlParameter("@ChangeType",ipd.ChangeType),
+                                        new SqlParameter("@FilePath",ipd.FilePath),
+                                                           };
+
+
+                    string qrInsertCorrect = "insert into IPDPatientCorrection(PatientName,Age,AgeUnit,Address,MobileNo,Parentage,District,IPDIDFK,MRDNoFK,BabyGender,ChangedBy,ChangedOn,ChangeTime,ChangeRemarks,ChangeType,FilePath) values " + "(@PatientName,@Age,@AgeUnit,@Address,@MobileNo,@Parentage,@District,@IPDIDFK,@MRDNoFK,@BabyGender,@ChangedBy,@ChangedOn,@ChangeTime,@ChangeRemarks,@ChangeType,@FilePath);";
+
+                     tr = SqlHelper.ExecuteNonQuery(SqlHelper.Connect,CommandType.Text,qrInsertCorrect,ppAddInCoreectionTble);
+
+
+
+                }
+
+                #endregion
+
+                SqlParameter[] AdUPARA =
+                  {
+
+
+
+                            new SqlParameter ("@IPDID",ipd.IPDIDFK),
+                            new SqlParameter ("@MRDNo",ipd.MRDNoK),
+                            new SqlParameter ("@PatientName",ipd.PatientName),
+                            new SqlParameter ("@Parentage",ipd.Parentage),
+                            
+                            new SqlParameter ("@Age",ipd.Age),
+                            new SqlParameter ("@AgeUnit",ipd.AgeUnit),
+                            
+                            new SqlParameter ("@Address",ipd.Address),
+                            new SqlParameter ("@MobileNo",ipd.MobileNo),
+                            new SqlParameter ("@District",ipd.District),
+                        
+
+
+
+
+
+                  };
+                string qr = "update IPDPatients  set PatientName=@PatientName , MobileNo=@MobileNo , Parentage=@Parentage ,Address=@Address , District=@District , AgeUnit =@AgeUnit ,Age=@Age where IPDID=@IPDID";
+
+                int dup = (int)SqlHelper.ExecuteNonQuery(SqlHelper.Connect, CommandType.Text, qr, AdUPARA);
+
+               
+                   
+                    if (dup>0)
+                    {
+
+                            rp.Status = 1;
+                            if(tr>0)
+                            {
+                                rp.Message = "Patient Record Updated Sucessfully ";
+                            }
+                           else
+                            {
+                        rp.Message = "Patient Record Updated Sucessfully Partialy!";
+                            }
+                    }
+                    else
+                    {
+
+                        rp.Message = "Patient Not Updated! ";
+
+                    }
+
+               
+
+                return rp;
+            }
+
+            catch (Exception er)
+            {
+                rp.IsSuccess = false;
+                rp.Status = -1;
+                rp.Message = "Technical Error";
+                rp.Error = er.ToString();
+
+                #region Error Logs
+                ErrorLog el = new ErrorLog();
+                el.Title = "IPD Patient Correction";
+                el.PageName = "IPD Patient BLL";
+                el.Error = er.ToString();
+                string erLog = ErrorBLL.CreateErrorLog(el);
+                //if( erLog.Length>1) // IF Error in ErrorLogBLL
+                // rp.Error =  " ErrorLog: " + erLog;
+                #endregion
+
+                return rp;
+            }
+
+
+
+
+
+
+        }
+        #endregion
+
         #region ADD NEW GYNAE IPD PATIENT
         public static Response AddNewGynaeIPDPatientPatient(IPDData ipd)
         {
